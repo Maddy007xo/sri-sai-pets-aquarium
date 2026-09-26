@@ -1,0 +1,45 @@
+{
+  "name": "sri-sai-pet-aquarium",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "node scripts/build.mjs && node scripts/postbuild.mjs",
+    "build:launch": "npm run check:placeholders && npm run build",
+    "preview": "node scripts/preview.mjs -l 4173",
+    "typecheck": "react-router typegen && tsc",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots",
+    "docs:images": "node scripts/image-sources.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@hookform/resolvers": "^5.9.1",
+    "@react-router/node": "^8.4.0",
+    "isbot": "^5.2.2",
+    "lucide-react": "^1.48.0",
+    "motion": "^13.4.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-hook-form": "^7.88.0",
+    "react-router": "^8.4.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
+    "@react-router/dev": "^8.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.20.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "serve": "^14.2.6",
+    "sharp": "^0.35.4",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.1",
+    "vite-imagetools": "^12.0.1"
+  }
+}

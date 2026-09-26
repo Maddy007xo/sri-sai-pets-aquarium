@@ -1,0 +1,22 @@
+/** Interface strings (English). */
+export const ui = {
+  skipToContent: "Skip to content",
+  menu: "Menu",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  primaryNav: "Primary",
+  call: "Call",
+  whatsapp: "WhatsApp",
+  whatsappUs: "WhatsApp Us",
+  enquire: "Enquire",
+  explore: "Explore",
+  illustrative: "Illustrative image",
+  toBeSupplied: "To be supplied",
+  imageRequired: "Image required",
+  comingSoon: "Photo coming soon",
+  temporaryImage: "Stock image",
+  whatsappPending: "WhatsApp number to be confirmed",
+  worlds: { pets: "Pets", aquatics: "Aquatics", care: "Pet Care" },
+  ratedOnGoogle: (n: number) => `Rated ${n} out of 5 on Google`,
+  googleReview: "Google review",
+} as const;

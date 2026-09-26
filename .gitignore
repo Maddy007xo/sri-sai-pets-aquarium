@@ -1,0 +1,16 @@
+.DS_Store
+.env
+/node_modules/
+
+# React Router
+/.react-router/
+/build/
+
+# Testing / tooling
+/test-results/
+/playwright-report/
+/blob-report/
+/.playwright-mcp/
+/tests/**/*-snapshots/*.actual.png
+.netlify
+.perf/

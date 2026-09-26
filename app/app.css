@@ -1,0 +1,426 @@
+@import "tailwindcss";
+@import "@fontsource-variable/cormorant-garamond/wght.css";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+@import "@fontsource-variable/manrope/wght.css";
+
+/* ════════════════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — Sri Sai Pets & Aquarium
+   Concept: Living Spaces. Living Companions. One brand, three connected pillars —
+   Pet Life (warm clay), Aquatic Life (cool teal) and Pet Care (soft cream & bronze) —
+   on a shared editorial base.
+   Layer 1: primitive brand colours      (@theme)
+   Layer 2: semantic, theme-aware roles  (:root / [data-theme="dark"])
+   Components use semantic roles only: bg-bg, text-fg, border-line, …
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* Primitive palette */
+  --color-abyss: #071421; /* Deep Navy */
+  --color-ocean: #0b2433; /* Dark Ocean */
+  --color-current: #0b5c78; /* Premium Blue */
+  --color-lumen: #00afc1; /* Aquatic Teal — accent on dark only */
+  --color-mist: #ddf7f7; /* Soft Aqua */
+  --color-white: #ffffff;
+  --color-canvas: #f6f7f5; /* Warm Off-White */
+  --color-ink: #182127; /* Charcoal */
+  --color-sand: #c9b99a; /* Champagne / Sand */
+  --color-stone: #4a555c; /* Secondary text on light (7.1:1 on canvas) */
+  --color-haze: #a9b6bd; /* Secondary text on dark (8.9:1 on abyss) */
+  --color-linen: #f3eee6; /* Warm off-white — pet & lifestyle sections */
+  --color-clay: #8f5530; /* Warm accent — Pets world (5.2:1 on linen) */
+  --color-amber: #e0a878; /* Warm accent on dark (8.9:1 on abyss) */
+  --color-bark: #5a534b; /* Secondary text on linen (6.6:1) */
+  --color-cream: #ede6da; /* Soft background — Pet Spa & Care sections */
+  --color-bronze: #6e5b3e; /* Care accent on light (5.6:1 on linen) */
+  --color-error-light: #b3261e;
+  --color-error-dark: #ffb4ab;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope Variable", Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: clamp(3rem, 1.6rem + 6.2vw, 8.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.02em;
+  /* Hero headline: two lines at desktop widths */
+  --text-hero: clamp(3rem, 1.2rem + 5.6vw, 7.75rem);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.02em;
+  --text-h1: clamp(2.75rem, 1.9rem + 3.8vw, 6rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: clamp(2.25rem, 1.6rem + 2.8vw, 4.5rem);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.625rem, 1.35rem + 1.1vw, 2.375rem);
+  --text-h3--line-height: 1.1;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.2em;
+
+  /* Breakpoints: 320–767 mobile · md 768 · lg 1024 · nav 1200 · xl 1440 */
+  --breakpoint-nav: 75rem;
+  --breakpoint-xl: 90rem;
+  --breakpoint-2xl: 120rem;
+
+  /* Radius — architectural: sharp by default */
+  --radius-hair: 2px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-micro: 200ms;
+  --duration-ui: 450ms;
+  --duration-reveal: 1000ms;
+}
+
+/* Semantic roles, switched per section with data-theme="dark". */
+:root,
+[data-theme="light"] {
+  --bg: var(--color-canvas);
+  --bg-raised: var(--color-white);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-stone);
+  --line: rgb(24 33 39 / 0.14);
+  --line-strong: rgb(24 33 39 / 0.32);
+  --accent: var(--color-current);
+  --focus: var(--color-current);
+  --error: var(--color-error-light);
+  --btn-bg: var(--color-abyss);
+  --btn-fg: var(--color-white);
+  --btn-bg-hover: var(--color-current);
+  --world-pets: var(--color-clay);
+  --world-aquatics: var(--color-current);
+  --world-care: var(--color-bronze);
+}
+
+/* Warm theme: pet & lifestyle sections */
+[data-theme="warm"] {
+  --bg: var(--color-linen);
+  --bg-raised: var(--color-white);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-bark);
+  --line: rgb(90 83 75 / 0.18);
+  --line-strong: rgb(90 83 75 / 0.38);
+  --accent: var(--color-clay);
+  --focus: var(--color-clay);
+  --error: var(--color-error-light);
+  --btn-bg: var(--color-abyss);
+  --btn-fg: var(--color-white);
+  --btn-bg-hover: var(--color-clay);
+  --world-pets: var(--color-clay);
+  --world-aquatics: var(--color-current);
+  --world-care: var(--color-bronze);
+}
+
+/* Care theme: Pet Spa & grooming sections */
+[data-theme="care"] {
+  --bg: var(--color-cream);
+  --bg-raised: var(--color-white);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-bark);
+  --line: rgb(90 83 75 / 0.2);
+  --line-strong: rgb(90 83 75 / 0.4);
+  --accent: var(--color-bronze);
+  --focus: var(--color-bronze);
+  --error: var(--color-error-light);
+  --btn-bg: var(--color-abyss);
+  --btn-fg: var(--color-white);
+  --btn-bg-hover: var(--color-bronze);
+  --world-pets: var(--color-clay);
+  --world-aquatics: var(--color-current);
+  --world-care: var(--color-bronze);
+}
+
+[data-theme="dark"] {
+  --bg: var(--color-abyss);
+  --bg-raised: var(--color-ocean);
+  --fg: var(--color-canvas);
+  --fg-muted: var(--color-haze);
+  --line: rgb(246 247 245 / 0.14);
+  --line-strong: rgb(246 247 245 / 0.34);
+  --accent: var(--color-sand);
+  --focus: var(--color-lumen);
+  --error: var(--color-error-dark);
+  --btn-bg: var(--color-canvas);
+  --btn-fg: var(--color-abyss);
+  --btn-bg-hover: var(--color-mist);
+  --world-pets: var(--color-amber);
+  --world-aquatics: var(--color-lumen);
+  --world-care: var(--color-sand);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-focus: var(--focus);
+  --color-error: var(--error);
+  --color-btn: var(--btn-bg);
+  --color-btn-fg: var(--btn-fg);
+  --color-btn-hover: var(--btn-bg-hover);
+  --color-world-pets: var(--world-pets);
+  --color-world-aquatics: var(--world-aquatics);
+  --color-world-care: var(--world-care);
+}
+
+/* ── Layout utilities ─────────────────────────────────────────────────────── */
+
+/* 12-column site container: max 1440px, fluid gutters 20→48px */
+@utility container-site {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+}
+
+/* Section rhythm: 96px (mobile) → 200px (desktop) */
+@utility section-y {
+  padding-block: clamp(6rem, 3.5rem + 8vw, 12.5rem);
+}
+
+@utility grid-site {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Small uppercase section label */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Inline text link: always underlined (never colour alone), thicker on hover */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  transition: text-decoration-color var(--duration-ui, 200ms) ease;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@utility text-balance-safe {
+  text-wrap: balance;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-feature-settings: "ss01" 0;
+  }
+
+  [data-theme] {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-mist);
+    color: var(--color-abyss);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* Tabular figures for data */
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  button,
+  [role="button"],
+  a,
+  select,
+  summary {
+    touch-action: manipulation;
+  }
+}
+
+/* ── Ambient hero lighting (CSS only, GPU-friendly) ────────────────────────── */
+
+@keyframes drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes beam {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translate3d(0, 0, 0) rotate(var(--beam-rotate, 18deg));
+  }
+  50% {
+    opacity: 0.42;
+    transform: translate3d(var(--beam-shift, 3%), 0, 0) rotate(var(--beam-rotate, 18deg));
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    opacity: var(--p-opacity, 0.5);
+  }
+  85% {
+    opacity: var(--p-opacity, 0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--p-sway, 8px), -38vh, 0);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* On-load reveals run in CSS so the first screen never waits for JavaScript. */
+@keyframes line-in {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-line {
+  animation: line-in 1.1s var(--ease-out-expo) both;
+}
+.reveal-fade {
+  animation: fade-up 1s var(--ease-out-expo) both;
+}
+
+.animate-drift {
+  animation: drift 24s var(--ease-in-out-soft) infinite alternate;
+}
+.animate-beam {
+  animation: beam var(--beam-duration, 12s) var(--ease-in-out-soft) infinite;
+}
+.animate-rise {
+  animation: rise var(--p-duration, 16s) linear infinite;
+  animation-delay: var(--p-delay, 0s);
+}
+.animate-scroll-cue {
+  animation: scroll-cue 2.4s var(--ease-in-out-soft) infinite;
+}
+
+/* Hero: pointing at one pillar leans into it; the others soften (pointer devices only). */
+.hero-panel-img {
+  transition:
+    transform 1.2s var(--ease-out-expo),
+    opacity 0.8s var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-diptych:has([data-cta="pets"]:hover, [data-cta="pets"]:focus-visible) [data-panel="pets"] .hero-panel-img,
+  .hero-diptych:has([data-cta="aquatics"]:hover, [data-cta="aquatics"]:focus-visible) [data-panel="aquatics"] .hero-panel-img,
+  .hero-diptych:has([data-cta="care"]:hover, [data-cta="care"]:focus-visible) [data-panel="care"] .hero-panel-img {
+    transform: scale(1.04);
+  }
+  .hero-diptych:has([data-cta]:hover, [data-cta]:focus-visible) .hero-panel-img {
+    opacity: 0.55;
+  }
+  .hero-diptych:has([data-cta="pets"]:hover, [data-cta="pets"]:focus-visible) [data-panel="pets"] .hero-panel-img,
+  .hero-diptych:has([data-cta="aquatics"]:hover, [data-cta="aquatics"]:focus-visible) [data-panel="aquatics"] .hero-panel-img,
+  .hero-diptych:has([data-cta="care"]:hover, [data-cta="care"]:focus-visible) [data-panel="care"] .hero-panel-img {
+    opacity: 1;
+  }
+}
+
+/* Reduced motion: remove all ambient movement, show final states. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-drift,
+  .animate-beam,
+  .animate-rise,
+  .animate-scroll-cue {
+    animation: none !important;
+  }
+  .animate-rise {
+    display: none;
+  }
+}
