@@ -13,6 +13,7 @@ import { Eyebrow } from "~/components/ui/Eyebrow";
 import { Media } from "~/components/ui/Media";
 import { PageHero } from "~/components/sections/PageHero";
 import { EnquiryCTA } from "~/components/sections/PageSections";
+import { PhotoGrid } from "~/components/sections/PhotoGrid";
 import { RealStrip } from "~/components/sections/RealStrip";
 import { Reveal } from "~/motion/Reveal";
 
@@ -61,13 +62,16 @@ export default function Gallery() {
         breadcrumbs={[{ label: "Gallery", path: "/gallery" }]}
       />
 
-      {/* 01 — Real content (grows automatically as real photos are added) */}
-      <RealStrip number="01" intro={`${home.real.intro} Each photo links to the original post.`} />
+      {/* 01 — The owner's own photos, with a larger view */}
+      <PhotoGrid number="01" />
 
-      {/* 02 — Illustrative, one bento per pillar */}
-      <section data-theme="warm" aria-labelledby="gallery-illustrative" className="py-20 md:py-28">
+      {/* 02 — Real content (grows automatically as real photos are added) */}
+      <RealStrip number="02" theme="warm" intro={`${home.real.intro} Each photo links to the original post.`} />
+
+      {/* 03 — Illustrative, one bento per pillar */}
+      <section data-theme="light" aria-labelledby="gallery-illustrative" className="py-20 md:py-28">
         <div className="container-site">
-          <Eyebrow number="02">Illustrative imagery</Eyebrow>
+          <Eyebrow number="03">Illustrative imagery</Eyebrow>
           <h2 id="gallery-illustrative" className="mt-6 font-display text-h2 text-fg">
             A glimpse of the world we love.
           </h2>

@@ -75,7 +75,7 @@ export const site = {
     phone: "919360365551",
     phoneDisplay: "+91 93603 65551",
     /** Unconfirmed: the owner will confirm whether +91 93603 65551 is on WhatsApp. Until then keep the placeholder. */
-    whatsapp: "[WHATSAPP]",
+    whatsapp: "919360365551",
     /**
      * The business has no email address (owner, 25 Sep 2026), so no email is
      * shown anywhere. Set a real address here if one is created later.

@@ -14,11 +14,6 @@ export const pageSeo = {
     description:
       "A pet shop and aquarium in Chettikulam, Tiruvannamalai — pets and aquarium fish, pet food and accessories, aquarium setup and maintenance, and pet grooming and bathing.",
   },
-  services: {
-    title: "Services — Pets, Aquariums & Pet Care | Sri Sai Pets & Aquarium",
-    description:
-      "Pets and pet supplies, fish and aquariums with setup and tank maintenance, pet grooming and bathing, and home delivery — all in one place at Sri Sai Pets & Aquarium.",
-  },
   gallery: {
     title: "Gallery | Sri Sai Pets & Aquarium, Tiruvannamalai",
     description:

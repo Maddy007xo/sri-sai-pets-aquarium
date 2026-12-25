@@ -7,7 +7,7 @@ test("inline nav from 1200px, menu button below", async ({ page }) => {
   const toggle = page.locator('button[aria-controls="mobile-menu"]');
   if (width(page) >= 1200) {
     await expect(inline).toBeVisible();
-    await expect(inline.getByRole("link")).toHaveCount(5);
+    await expect(inline.getByRole("link")).toHaveCount(4);
     await expect(inline.getByRole("button", { name: "Pets" })).toBeVisible();
     await expect(inline.getByRole("button", { name: "Aquatics" })).toBeVisible();
     await expect(inline.getByRole("button", { name: "Pet Spa" })).toBeVisible();

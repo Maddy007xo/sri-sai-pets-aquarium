@@ -8,7 +8,6 @@ export default [
   ...pillarPages.map((p) => route(p.path.slice(1), "routes/pillar.tsx", { id: `pillar-${p.key}` })),
   // Detail pages inside each pillar
   ...detailPages.map((d) => route(d.path.slice(1), "routes/detail.tsx", { id: `detail-${d.slug}` })),
-  route("services", "routes/services.tsx"),
   route("gallery", "routes/gallery.tsx"),
   route("reviews", "routes/reviews.tsx"),
   route("about", "routes/about.tsx"),

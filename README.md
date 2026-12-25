@@ -2,11 +2,11 @@
 
 _Everything for Your Beloved Companions._ One premium brand, three connected pillars: Pets + Aquatics + Pet Care (spa: grooming & bathing).
 
-A static, front-end-only brand and lead-generation site: React 19 + TypeScript + React Router 8 (pre-rendered) + Vite 8 + Tailwind CSS 4 + Motion. It deploys to Netlify.
+A static brand and lead-generation site with one serverless function (Noah, the AI chat): React 19 + TypeScript + React Router 8 (pre-rendered) + Vite 8 + Tailwind CSS 4 + Motion. It deploys to Netlify.
 
-**Status: Phase 2 complete (site shell).** All 21 pages exist: Home; Pets (Dogs, Cats, Birds, Small Pets, Pet Care & Accessories); Aquatics (Fish, Aquariums, Aquascaping, Accessories, Setup & Maintenance); Pet Spa (Grooming, Bathing); Services, Gallery, Reviews, About, Contact. The style tile is at `/design-system` (not indexed).
+**Status: Phase 2 complete (site shell).** All 20 pages exist: Home; Pets (Dogs, Cats, Birds, Small Pets, Pet Care & Accessories); Aquatics (Fish, Aquariums, Aquascaping, Accessories, Setup & Maintenance); Pet Spa (Grooming, Bathing); Gallery, Reviews, About, Contact. The style tile is at `/design-system` (not indexed).
 
-**Verified business data** (name, address, phone, hours, Google rating, reviews, Instagram) was taken from the business’s own Google Business Profile and Instagram on 25 Sep 2026 — see `app/config/site.ts` and `app/content/en/reviews.ts`. Pet grooming and bathing were confirmed by the owner (25 Sep 2026); add other spa services to `app/content/en/spa.ts` only once confirmed. Still unconfirmed: WhatsApp number, email, logo file.
+**Verified business data** (name, address, phone, hours, Google rating, reviews, Instagram) was taken from the business’s own Google Business Profile and Instagram on 25 Sep 2026 — see `app/config/site.ts` and `app/content/en/reviews.ts`. Pet grooming and bathing were confirmed by the owner (25 Sep 2026); add other spa services to `app/content/en/spa.ts` only once confirmed. The WhatsApp number was confirmed by the owner (25 Dec 2026). Still unconfirmed: email, logo file.
 
 ## Commands
 
@@ -96,6 +96,22 @@ VITE_SHOW_ASSET_FLAGS=true npm run dev
 ## Enquiries
 
 The form builds a pre-filled WhatsApp message and opens WhatsApp. There is no backend in V1. To add an email or form service later, extend `submitEnquiry()` in `app/lib/enquiry.ts`; the form component does not change.
+
+## Noah, the AI chat
+
+- **What visitors see:** `app/components/chat/` (mascot, window, callback form). All fixed wording is in `app/content/en/chat.ts`.
+- **What Noah knows:** `scripts/build-knowledge.mjs` builds it from `app/config/site.ts` and `app/content/en/` on every `dev` and `build`. Edit the website content, never the generated file.
+- **The rules:** `server/chat/prompt.ts` (instructions), `server/chat/guard.ts` (price and stock questions never reach the AI, and replies are checked), `server/chat/handler.ts` (limits).
+- **The AI service:** Google Gemini by default (`gemini-3.5-flash-lite`). `AI_PROVIDER`, `AI_MODEL` and friends switch it; see `.env.example`. A new provider is one file in `server/chat/providers/`.
+- **Try it locally:** copy `.env.example` to `.env`, add the key, run `npm run dev`. Local callback requests are saved in `.enquiries.local.jsonl` instead of being sent.
+
+### Going live
+
+1. Create a free key at https://aistudio.google.com/apikey.
+2. Netlify: **Project configuration > Environment variables**, add `GEMINI_API_KEY`, tick "Contains secret values". Never put the key in the code.
+3. Netlify: **Forms > Enable form detection**.
+4. Push to GitHub; Netlify builds and deploys.
+5. Netlify: **Forms > Submission notifications**, add an email notification for the form `noah-callback`. Send yourself a test request, and look in **Spam submissions** too if one seems missing.
 
 ## Deploy (Netlify)
 

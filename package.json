@@ -3,10 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "knowledge": "node scripts/build-knowledge.mjs",
+    "predev": "npm run knowledge",
     "dev": "react-router dev",
+    "prebuild": "npm run knowledge",
     "build": "node scripts/build.mjs && node scripts/postbuild.mjs",
     "build:launch": "npm run check:placeholders && npm run build",
     "preview": "node scripts/preview.mjs -l 4173",
+    "pretypecheck": "npm run knowledge",
     "typecheck": "react-router typegen && tsc",
     "check:placeholders": "node scripts/check-placeholders.mjs",
     "test": "playwright test",
@@ -29,6 +33,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
+    "@netlify/functions": "^7.1.1",
     "@playwright/test": "^1.63.0",
     "@react-router/dev": "^8.4.0",
     "@tailwindcss/vite": "^4.3.3",

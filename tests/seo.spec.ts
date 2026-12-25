@@ -151,6 +151,7 @@ test.describe("technical SEO (pre-rendered HTML)", () => {
     const expected = [
       { from: "/aquarium", to: "/aquatics", status: "301" },
       { from: "/aquarium/*", to: "/aquatics/:splat", status: "301" },
+      { from: "/services", to: "/", status: "301" },
       { from: "/pets/care-accessories", to: "/pets/accessories", status: "301" },
     ];
     for (const e of expected) expect(rules).toContainEqual(e);

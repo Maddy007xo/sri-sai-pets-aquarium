@@ -1,11 +1,8 @@
-import { HeartHandshake, Truck, Waves, Wrench } from "lucide-react";
 import { useContent } from "~/content";
 import { CategoryCard } from "~/components/cards/CategoryCard";
 import { Eyebrow } from "~/components/ui/Eyebrow";
 import { Reveal } from "~/motion/Reveal";
 import { TextReveal } from "~/motion/TextReveal";
-
-const SERVICE_ICONS = [Truck, Waves, Wrench, HeartHandshake];
 
 /**
  * 02 — Explore our world. Six equal categories straight after the hero, so
@@ -13,7 +10,7 @@ const SERVICE_ICONS = [Truck, Waves, Wrench, HeartHandshake];
  * within the first scroll. Two columns even on phones.
  */
 export function ExploreSection() {
-  const { home, categories, services } = useContent();
+  const { home, categories } = useContent();
   const c = home.explore;
 
   return (
@@ -41,24 +38,6 @@ export function ExploreSection() {
             </li>
           ))}
         </ul>
-
-        <div className="mt-14 grid gap-8 border-t border-line pt-8 md:mt-20 lg:grid-cols-[12rem_1fr]">
-          <p className="eyebrow text-accent">{c.servicesLabel}</p>
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((s, i) => {
-              const Icon = SERVICE_ICONS[i % SERVICE_ICONS.length];
-              return (
-                <li key={s.title} className="flex gap-4">
-                  <Icon aria-hidden="true" strokeWidth={1.5} className="mt-0.5 size-5 shrink-0 text-accent" />
-                  <div>
-                    <p className="font-display text-xl leading-tight text-fg">{s.title}</p>
-                    <p className="mt-1 text-sm text-fg-muted">{s.detail}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
       </div>
     </section>
   );

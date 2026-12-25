@@ -39,6 +39,15 @@ import type { Picture } from "vite-imagetools";
 import storeAccessoriesAisle from "~/assets/images/sri-sai/store-accessories-aisle.jpg?responsive&maxw=1280";
 import igPersianKitten from "~/assets/images/sri-sai/instagram-persian-kitten.jpg?responsive&maxw=361";
 import igSmallHabitat from "~/assets/images/sri-sai/instagram-small-habitat.jpg?responsive&maxw=361";
+import coralTankPhoto from "~/assets/images/sri-sai/gallery/coral-branch-tank.jpg?responsive&maxw=1600";
+import pottedPlantsPhoto from "~/assets/images/sri-sai/gallery/potted-aquatic-plants.jpg?responsive&maxw=1600";
+import skullTankPhoto from "~/assets/images/sri-sai/gallery/skull-ornament-tank.jpg?responsive&maxw=1600";
+import puppyConurePhoto from "~/assets/images/sri-sai/gallery/puppy-and-conure.jpg?responsive&maxw=1600";
+import conurePortraitPhoto from "~/assets/images/sri-sai/gallery/conure-portrait.jpg?responsive&maxw=1600";
+import driftwoodTankPhoto from "~/assets/images/sri-sai/gallery/driftwood-planted-tank.jpg?responsive&maxw=900";
+import greyRabbitsPhoto from "~/assets/images/sri-sai/gallery/grey-white-rabbits.jpg?responsive&maxw=1600";
+import whiteRabbitsPhoto from "~/assets/images/sri-sai/gallery/white-rabbits.jpg?responsive&maxw=1600";
+import lovebirdsPerchPhoto from "~/assets/images/sri-sai/gallery/lovebirds.jpg?responsive&maxw=1600";
 
 // ── Stock: Pets ──────────────────────────────────────────────────────────────
 import goldenRetrieverSmile from "~/assets/images/stock/pets/golden-retriever-smile.jpg?responsive";
@@ -156,6 +165,71 @@ export const media = {
     label: "Small-pet habitat",
     href: "https://www.instagram.com/_sai_pets_/reel/DdnUPWgO6PL/",
     source: { provider: "Instagram @_sai_pets_ — reel, 22 Sep 2026", url: "https://www.instagram.com/_sai_pets_/reel/DdnUPWgO6PL/" },
+  },
+
+  // ── Real: the owner's photos, shown in the Gallery grid (PhotoGrid.tsx) ──
+  coralTank: {
+    picture: coralTankPhoto,
+    alt: "A glass aquarium with a coral-style branch, rocks and a yellow plant under purple light",
+    required: "Owner's own photo",
+    status: "real",
+    source: { provider: "Photo supplied by the owner, 25 Dec 2026", url: "Gallery, Our photos" },
+  },
+  pottedPlants: {
+    picture: pottedPlantsPhoto,
+    alt: "Rows of potted aquatic plants growing in a lit tank",
+    required: "Owner's own photo",
+    status: "real",
+    source: { provider: "Photo supplied by the owner, 25 Dec 2026", url: "Gallery, Our photos" },
+  },
+  skullTank: {
+    picture: skullTankPhoto,
+    alt: "An aquarium with a skull ornament, red gravel and a stone-look background",
+    required: "Owner's own photo",
+    status: "real",
+    source: { provider: "Photo supplied by the owner, 25 Dec 2026", url: "Gallery, Our photos" },
+  },
+  puppyConure: {
+    picture: puppyConurePhoto,
+    alt: "A small green conure sitting on the back of a brown and white Shih Tzu puppy",
+    required: "Owner's own photo",
+    status: "real",
+    source: { provider: "Photo supplied by the owner, 25 Dec 2026", url: "Gallery, Our photos" },
+  },
+  conurePortrait: {
+    picture: conurePortraitPhoto,
+    alt: "Close-up of a green-cheeked conure's face and feathers",
+    required: "Owner's own photo",
+    status: "real",
+    source: { provider: "Photo supplied by the owner, 25 Dec 2026", url: "Gallery, Our photos" },
+  },
+  driftwoodTank: {
+    picture: driftwoodTankPhoto,
+    alt: "A tall planted tank with driftwood, moss and red-brown gravel",
+    required: "Owner's own photo",
+    status: "real",
+    source: { provider: "Photo supplied by the owner, 25 Dec 2026", url: "Gallery, Our photos" },
+  },
+  greyRabbits: {
+    picture: greyRabbitsPhoto,
+    alt: "Two grey and white rabbits sitting side by side",
+    required: "Owner's own photo",
+    status: "real",
+    source: { provider: "Photo supplied by the owner, 25 Dec 2026", url: "Gallery, Our photos" },
+  },
+  whiteRabbits: {
+    picture: whiteRabbitsPhoto,
+    alt: "Two white rabbits with fresh green leaves",
+    required: "Owner's own photo",
+    status: "real",
+    source: { provider: "Photo supplied by the owner, 25 Dec 2026", url: "Gallery, Our photos" },
+  },
+  lovebirdsPerch: {
+    picture: lovebirdsPerchPhoto,
+    alt: "Green and orange lovebirds huddled together on a perch",
+    required: "Owner's own photo",
+    status: "real",
+    source: { provider: "Photo supplied by the owner, 25 Dec 2026", url: "Gallery, Our photos" },
   },
 
   // ── Pets (stock) ──────────────────────────────────────────────────────────

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useMatches } from "react-router";
+import { NoahChat } from "~/components/chat/NoahChat";
 import { MobileActionBar } from "./MobileActionBar";
 import { Navbar, type NavTone } from "./Navbar";
 import { SiteFooter } from "./SiteFooter";
@@ -25,6 +26,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <SiteFooter />
       <MobileActionBar />
       <WhatsAppFab />
+      <NoahChat />
     </>
   );
 }

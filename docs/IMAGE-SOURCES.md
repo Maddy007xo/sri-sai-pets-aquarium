@@ -2,7 +2,7 @@
 
 Generated from `app/content/media.ts` by `npm run docs:images` — do not edit by hand.
 
-**3 real** Sri Sai photos · **30 stock** (illustrative) · **1 placeholder**
+**12 real** Sri Sai photos · **30 stock** (illustrative) · **1 placeholder**
 
 Stock photos are stored locally in `app/assets/images/stock/`; AVIF, WebP and JPEG sizes are generated at build time.
 To replace one with a real Sri Sai photo, follow the steps at the top of `app/content/media.ts`.
@@ -12,6 +12,15 @@ To replace one with a real Sri Sai photo, follow the steps at the top of `app/co
 - **storeAisle** — `app/assets/images/sri-sai/store-accessories-aisle.jpg` — Google Business Profile — owner video (Dec 2023) (https://share.google/dRrzJNvOl8iKyWDAn) — used on: content/en/categories.ts, content/en/pages.ts, content/en/real.ts, lib/seo.ts, routes/about.tsx, routes/design-system.tsx, routes/gallery.tsx
 - **igKitten** — `app/assets/images/sri-sai/instagram-persian-kitten.jpg` — Instagram @_sai_pets_ — reel, 24 Sep 2026 (https://www.instagram.com/_sai_pets_/reel/Ddst3R-Oxoq/) — used on: content/en/pages.ts, content/en/real.ts, routes/design-system.tsx
 - **igHabitat** — `app/assets/images/sri-sai/instagram-small-habitat.jpg` — Instagram @_sai_pets_ — reel, 22 Sep 2026 (https://www.instagram.com/_sai_pets_/reel/DdnUPWgO6PL/) — used on: content/en/pages.ts, content/en/real.ts
+- **coralTank** — `app/assets/images/sri-sai/gallery/coral-branch-tank.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
+- **pottedPlants** — `app/assets/images/sri-sai/gallery/potted-aquatic-plants.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
+- **skullTank** — `app/assets/images/sri-sai/gallery/skull-ornament-tank.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
+- **puppyConure** — `app/assets/images/sri-sai/gallery/puppy-and-conure.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
+- **conurePortrait** — `app/assets/images/sri-sai/gallery/conure-portrait.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
+- **driftwoodTank** — `app/assets/images/sri-sai/gallery/driftwood-planted-tank.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
+- **greyRabbits** — `app/assets/images/sri-sai/gallery/grey-white-rabbits.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
+- **whiteRabbits** — `app/assets/images/sri-sai/gallery/white-rabbits.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
+- **lovebirdsPerch** — `app/assets/images/sri-sai/gallery/lovebirds.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
 
 ## Placeholders (photo still needed)
 
@@ -128,7 +137,7 @@ To replace one with a real Sri Sai photo, follow the steps at the top of `app/co
 - **Photographer:** [@declansun](https://unsplash.com/@declansun)
 - **License:** Unsplash License (free commercial use, attribution not required)
 - **Alt text:** A wide planted aquarium glowing in a dark room
-- **Used on:** components/sections/Hero.tsx, content/en/about.ts, content/en/pages.ts, routes/design-system.tsx, routes/services.tsx
+- **Used on:** components/sections/Hero.tsx, content/en/about.ts, content/en/pages.ts, routes/design-system.tsx
 - **Notes:** Illustrative only — never presented as Sri Sai's store, pets, customers, staff or work.
 
 ### aquatics
@@ -138,7 +147,7 @@ To replace one with a real Sri Sai photo, follow the steps at the top of `app/co
 - **Photographer:** [@nightstudio](https://unsplash.com/@nightstudio)
 - **License:** Unsplash License (free commercial use, attribution not required)
 - **Alt text:** A lush underwater landscape of ferns and moss
-- **Used on:** components/sections/Hero.tsx, content/en/about.ts, content/en/categories.ts, content/en/home.ts, content/en/pages.ts, content/types.ts, routes/gallery.tsx, routes/services.tsx
+- **Used on:** components/sections/Hero.tsx, content/en/about.ts, content/en/categories.ts, content/en/home.ts, content/en/pages.ts, content/types.ts, routes/gallery.tsx
 - **Notes:** Illustrative only — never presented as Sri Sai's store, pets, customers, staff or work.
 
 ### plantedDetail

@@ -38,7 +38,6 @@ export const home = {
     titleLines: ["Living spaces.", "Living companions."],
     intro:
       "Whether you're looking for a companion, a new tank or the right food and accessories, start here.",
-    servicesLabel: "Also at Sri Sai",
   },
   spa: {
     number: "04",
