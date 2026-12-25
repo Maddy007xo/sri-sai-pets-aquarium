@@ -18,6 +18,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
 
+# The Services page was removed (Dec 2026): old links and search results go home.
+[[redirects]]
+  from = "/services"
+  to = "/"
+  status = 301
+
 # Paths renamed in Phase 2 (never public, kept as a safety net).
 [[redirects]]
   from = "/aquarium"

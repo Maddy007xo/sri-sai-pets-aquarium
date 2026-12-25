@@ -71,7 +71,6 @@ These were already correct: prerendered HTML (the metadata is not added by JavaS
 | `/pet-spa` | Pet Spa & Care — Grooming and Bathing \| Sri Sai Pets & Aquarium | 63 | 161 | Pet Spa & Grooming. | index | BreadcrumbList, PetStore, WebSite |
 | `/pet-spa/grooming` | Pet Grooming in Tiruvannamalai \| Sri Sai Pets & Aquarium | 56 | 160 | Pet grooming. | index | BreadcrumbList, PetStore, Service, WebSite |
 | `/pet-spa/bathing` | Pet Bathing in Tiruvannamalai \| Sri Sai Pets & Aquarium | 55 | 160 | Pet bathing. | index | BreadcrumbList, PetStore, Service, WebSite |
-| `/services` | Services — Pets, Aquariums & Pet Care \| Sri Sai Pets & Aquarium | 63 | 165 | Services: Pets, aquatics and care. | index | BreadcrumbList, PetStore, WebSite |
 | `/gallery` | Gallery \| Sri Sai Pets & Aquarium, Tiruvannamalai | 49 | 157 | Gallery: Life at Sri Sai. | index | BreadcrumbList, PetStore, WebSite |
 | `/reviews` | Customer Reviews \| Sri Sai Pets & Aquarium, Tiruvannamalai | 58 | 140 | Reviews: Customer voices. | index | BreadcrumbList, PetStore, WebSite |
 | `/about` | About Sri Sai Pets & Aquarium — 18 years of experience | 54 | 148 | About Sri Sai. | index | BreadcrumbList, PetStore, WebSite |

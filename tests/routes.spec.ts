@@ -69,7 +69,7 @@ test("all internal links across the site resolve", async ({ page, request }) => 
 
 test.describe("accessibility of new pages", () => {
   // One representative page per page type, at every width.
-  for (const path of ["/pets", "/pets/birds", "/aquatics", "/aquatics/setup-maintenance", "/pet-spa", "/pet-spa/grooming", "/services", "/gallery", "/reviews", "/about", "/contact"]) {
+  for (const path of ["/pets", "/pets/birds", "/aquatics", "/aquatics/setup-maintenance", "/pet-spa", "/pet-spa/grooming", "/gallery", "/reviews", "/about", "/contact"]) {
     test(`${path} passes axe (WCAG 2.2 A/AA)`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path, { waitUntil: "networkidle" });
@@ -182,7 +182,7 @@ test.describe("content safety", () => {
     }
   });
 
-  test("contact details are verified and WhatsApp stays a placeholder", async ({ page }) => {
+  test("contact details are verified and WhatsApp uses the confirmed number", async ({ page }) => {
     await page.goto("/contact");
     const main = page.locator("main");
     await expect(main.getByRole("link", { name: site.contact.phoneDisplay })).toHaveAttribute("href", `tel:+${site.contact.phone}`);
@@ -190,12 +190,10 @@ test.describe("content safety", () => {
     for (const h of site.hours) await expect(main).toContainText(h.hours);
     await expect(main.getByRole("link", { name: /Get directions/ }).first()).toHaveAttribute("href", site.google.directions);
     await expect(main.getByRole("link", { name: /Follow us on Instagram/ })).toHaveAttribute("href", site.social.instagram.url);
-    await expect(main.locator('[data-placeholder="[WHATSAPP]"]')).toBeVisible();
-    // No standalone WhatsApp button on the contact page until the number is confirmed.
-    await expect(main.locator('a[href^="https://wa.me"]')).toHaveCount(0);
-    // No WhatsApp link anywhere carries a number that hasn't been confirmed.
+    await expect(main.locator('a[href^="https://wa.me"]')).toHaveCount(1);
+    // Every WhatsApp link carries the number the owner confirmed (25 Dec 2026).
     const wa = await page.$$eval('a[href^="https://wa.me"]', (as) => as.map((a) => a.getAttribute("href")));
-    for (const h of wa) expect(h).toMatch(/^https:\/\/wa\.me\/\?text=/);
+    for (const h of wa) expect(h).toMatch(/^https:\/\/wa\.me\/919360365551\?text=/);
   });
 
   test("enquiry links pre-select the right service on the contact form", async ({ page }) => {

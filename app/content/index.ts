@@ -7,7 +7,6 @@ import type { Locale } from "./types";
 import { home } from "./en/home";
 import { categories } from "./en/categories";
 import { reviews } from "./en/reviews";
-import { services } from "./en/services";
 import { realPosts } from "./en/real";
 import { spaServices } from "./en/spa";
 import { differentiators } from "./en/why";
@@ -16,7 +15,7 @@ import { enquiryForm } from "./en/forms";
 import { ui } from "./en/ui";
 import { sampleItem, sampleProject } from "./en/samples";
 
-const en = { home, about, categories, reviews, services, spaServices, differentiators, realPosts, enquiryForm, ui, sampleItem, sampleProject };
+const en = { home, about, categories, reviews, spaServices, differentiators, realPosts, enquiryForm, ui, sampleItem, sampleProject };
 
 export type Content = typeof en;
 

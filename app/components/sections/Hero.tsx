@@ -134,8 +134,8 @@ export function Hero({
           </Link>
         </div>
 
-        {/* Equal entry points into each pillar */}
-        <nav aria-label="Explore" className="reveal-fade mt-6 grid grid-cols-3 border-t border-canvas/20 md:mt-10" style={{ animationDelay: "0.8s" }}>
+        {/* Equal entry points into each pillar. The right padding is Noah's spot. */}
+        <nav aria-label="Explore" className="reveal-fade mt-6 grid grid-cols-3 border-t border-canvas/20 pr-12 md:mt-10 lg:pr-16" style={{ animationDelay: "0.8s" }}>
           {pillars.map(({ world, panel }, i) => (
             <Link
               key={panel.path}

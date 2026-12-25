@@ -51,7 +51,6 @@ export const primaryNav: NavEntry[] = [
       { label: "Bathing", path: "/pet-spa/bathing" },
     ],
   },
-  { label: "Services", path: "/services" },
   { label: "Gallery", path: "/gallery" },
   { label: "Reviews", path: "/reviews" },
   { label: "About", path: "/about" },

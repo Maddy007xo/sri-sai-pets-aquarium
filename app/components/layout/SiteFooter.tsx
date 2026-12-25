@@ -117,7 +117,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-xs text-fg-muted md:flex-row md:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 pr-14 text-xs lg:pr-20 text-fg-muted md:flex-row md:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name} · {site.address.city}
           </p>

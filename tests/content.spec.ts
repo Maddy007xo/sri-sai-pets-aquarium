@@ -58,8 +58,8 @@ test("contact routes use verified details", async ({ page }) => {
   await expect(visit.getByRole("link", { name: /Visit us on Google/ })).toHaveAttribute("href", site.google.profile);
   await expect(visit.getByRole("link", { name: /Follow us on Instagram/ })).toHaveAttribute("href", site.social.instagram.url);
   for (const line of site.address.lines) await expect(visit.locator("address")).toContainText(line);
-  // Unverified WhatsApp number is shown as a placeholder, never guessed.
-  await expect(visit.locator('[data-placeholder="[WHATSAPP]"]')).toBeVisible();
+  // Number confirmed by the owner (25 Dec 2026).
+  await expect(visit.locator('a[href^="https://wa.me"]').first()).toHaveAttribute("href", new RegExp(`^https://wa\\.me/${site.contact.whatsapp}\\?text=`));
   await expect(page.locator("footer").getByRole("link", { name: /Instagram/ }).first()).toHaveAttribute("href", site.social.instagram.url);
 });
 

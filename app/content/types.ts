@@ -32,13 +32,6 @@ export interface Review {
   topics: string[];
 }
 
-export interface Service {
-  title: string;
-  detail: string;
-  /** Where this was verified. */
-  source: string;
-}
-
 export interface RealPost {
   media: MediaId;
   /** Where the visitor goes when tapping the tile (optional for photos supplied directly). */

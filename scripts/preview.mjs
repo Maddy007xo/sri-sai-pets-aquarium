@@ -15,6 +15,7 @@ import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 import { brotliCompressSync, constants, gzipSync } from "node:zlib";
+import { localBackend } from "../dev/local-backend.ts";
 
 const ROOT = resolve("build/client");
 const PORT = Number(process.env.PORT) || Number(process.argv[process.argv.indexOf("-l") + 1]) || 4173;
@@ -73,6 +74,7 @@ async function read(file, tries = 5) {
 
 createServer(async (req, res) => {
   try {
+    if (await localBackend(req, res)) return;
     const path = new URL(req.url, "http://localhost").pathname;
     const file = await locate(path);
     const target = file ?? join(ROOT, "404.html");
