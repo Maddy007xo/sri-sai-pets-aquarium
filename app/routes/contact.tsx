@@ -108,7 +108,6 @@ export default function Contact() {
                   </span>
                 ))}
               </address>
-              <p className="mt-3 text-sm text-fg-muted">{site.address.city}</p>
               <div className="mt-6 flex flex-col items-start gap-1">
                 <Button href={site.google.directions} icon={<Navigation strokeWidth={1.5} className="size-4" />}>
                   {v.directions}
@@ -194,11 +193,11 @@ export default function Contact() {
             On the map.
           </h2>
           <div className="mt-10 grid gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-7">
               <MapEmbed />
             </div>
-            <div className="lg:col-span-4">
-              <Media id="storeFront" sizes="(min-width: 1024px) 460px, 100vw" aspect="aspect-[4/3] lg:aspect-auto lg:h-full" />
+            <div className="lg:col-span-5">
+              <Media id="storeFront" sizes="(min-width: 1024px) 560px, 100vw" aspect="aspect-[4/3] lg:aspect-auto lg:h-full" />
             </div>
           </div>
         </div>

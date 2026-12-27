@@ -4,6 +4,7 @@
 /server/chat/knowledge.generated.ts
 # Original camera photos (large, may hold location data); the site uses the copies in app/assets
 /new-images/
+/store-front/
 /node_modules/
 
 # React Router

@@ -2,7 +2,7 @@
 
 Generated from `app/content/media.ts` by `npm run docs:images` — do not edit by hand.
 
-**12 real** Sri Sai photos · **30 stock** (illustrative) · **1 placeholder**
+**13 real** Sri Sai photos · **30 stock** (illustrative) · **0 placeholder**
 
 Stock photos are stored locally in `app/assets/images/stock/`; AVIF, WebP and JPEG sizes are generated at build time.
 To replace one with a real Sri Sai photo, follow the steps at the top of `app/content/media.ts`.
@@ -21,10 +21,10 @@ To replace one with a real Sri Sai photo, follow the steps at the top of `app/co
 - **greyRabbits** — `app/assets/images/sri-sai/gallery/grey-white-rabbits.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
 - **whiteRabbits** — `app/assets/images/sri-sai/gallery/white-rabbits.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
 - **lovebirdsPerch** — `app/assets/images/sri-sai/gallery/lovebirds.jpg` — Photo supplied by the owner, 25 Dec 2026 (Gallery, Our photos) — used on: components/sections/PhotoGrid.tsx
+- **storeFront** — `app/assets/images/sri-sai/storefront.jpg` — Photo supplied by the owner, 27 Dec 2026 (Home and Contact, Visit the store) — used on: components/sections/VisitSection.tsx, content/en/real.ts, routes/contact.tsx, routes/design-system.tsx
 
 ## Placeholders (photo still needed)
 
-- **storeFront** — used on: components/sections/VisitSection.tsx, content/en/real.ts, routes/contact.tsx, routes/design-system.tsx
 
 ## Stock — Pets (10)
 

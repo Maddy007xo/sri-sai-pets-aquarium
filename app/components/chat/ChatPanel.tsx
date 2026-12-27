@@ -133,7 +133,7 @@ export function ChatPanel({ session, setSession, onClose }: ChatPanelProps) {
       tabIndex={-1}
       data-theme="warm"
       onKeyDown={onPanelKey}
-      className="noah-panel fixed z-50 flex flex-col overflow-hidden rounded-[1.75rem] text-fg shadow-[0_32px_80px_-24px_rgb(7_20_33/0.6)] outline-none ring-1 ring-ink/10"
+      className="noah-panel fixed z-50 flex flex-col overflow-hidden rounded-[1.75rem] text-fg shadow-[0_32px_80px_-24px_color-mix(in_srgb,var(--color-scrim)_60%,transparent)] outline-none ring-1 ring-ink/10"
     >
       <header className="relative flex shrink-0 items-center gap-3 overflow-hidden bg-abyss h-[4.75rem] px-4 py-3 text-canvas">
         <Paw className="absolute -bottom-3 right-28 size-14 rotate-12 text-white/[0.07]" />
@@ -228,7 +228,7 @@ export function ChatPanel({ session, setSession, onClose }: ChatPanelProps) {
             }}
             className="noah-input max-h-28 min-h-12 flex-1 resize-none rounded-3xl border border-line-strong bg-canvas px-4 py-3 text-base leading-6 text-ink placeholder:text-stone"
           />
-          <button type="submit" disabled={busy || ended || !text.trim()} aria-label={chat.send} className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-abyss text-white transition-colors hover:bg-clay disabled:cursor-default disabled:opacity-45">
+          <button type="submit" disabled={busy || ended || !text.trim()} aria-label={chat.send} className="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-btn text-btn-fg transition-colors hover:bg-btn-hover disabled:cursor-default disabled:opacity-45">
             <SendHorizontal aria-hidden="true" className="size-5" />
           </button>
         </div>

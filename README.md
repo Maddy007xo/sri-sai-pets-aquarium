@@ -48,9 +48,9 @@ app/motion/               Motion tokens and reveal primitives
   3. On the same entry, set `status: "real"`, update `alt` and set `source`. For Pet Spa photos, the `alt` must not name an animal type.
   4. Optionally add a `label` (and a `href`, if the photo is also online) so it is featured in "From our store" on the homepage and Gallery.
   - The AVIF, WebP and JPEG sizes are generated automatically.
-  - The "Illustrative image" label disappears by itself, and the photo moves out of the Gallery's illustrative section.
+  - The photo moves by itself out of the Gallery's illustrative section.
   - No component needs editing.
-- **Storefront photo:** the `storeFront` entry currently shows a "coming soon" frame at the photo's final size. Add `picture` and set `status: "real"`; the layout does not change.
+- **Storefront photo:** the `storeFront` entry (`app/assets/images/sri-sai/storefront.jpg`). It has no `label` on purpose, so it shows only beside the address on the homepage and Contact page.
 - **Pet Spa photos:** replace the `grooming`, `bathing`, `spaFeature` and `heroCare` entries as above. They are used on the homepage, the Pet Spa pages and the Gallery.
 - **Logo:** put the file (SVG or transparent PNG, 512px or larger) in `public/brand/` and set `logo.src` in `site.ts`.
   - Add `logo.srcOnDark` if a version for dark backgrounds is needed.
@@ -68,8 +68,8 @@ Every photo is registered in `app/content/media.ts` with one of three statuses:
 - **real:** genuine Sri Sai content in `app/assets/images/sri-sai/` (Instagram frames and an owner video frame from Google). It's shown plainly and featured in "From our store" on the homepage and Gallery.
 - **stock:** licensed photography from Unsplash (free commercial use), stored locally in `app/assets/images/stock/` under `pets/`, `aquatics/`, `spa/` and `editorial/`.
   - Stock is never presented as Sri Sai's store, pets, customers, staff or work.
-  - Where a page could be misread, it carries an "Illustrative image" label, and in the Gallery it sits under "Illustrative imagery".
-- **placeholder:** no photo yet (the storefront). A designed "coming soon" frame is shown at the photo's final size.
+  - In the Gallery it sits under "Illustrative imagery".
+- **placeholder:** no photo yet (none at the moment). A designed "coming soon" frame is shown at the photo's final size.
 
 `docs/IMAGE-SOURCES.md` lists the source page, photographer, licence, alt text and usage of every image. It is generated from the registry with `npm run docs:images`, and a test fails if it goes out of date or if any stock image is missing its source details.
 

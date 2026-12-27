@@ -91,7 +91,7 @@ export function siteJsonLd() {
     telephone: `+${site.contact.phone}`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.address.lines[0],
+      streetAddress: site.address.street,
       addressLocality: site.address.city,
       addressRegion: site.address.region,
       postalCode: site.address.postalCode,

@@ -65,7 +65,7 @@ export function VisitSection({ number, spaCta = "whatsapp" }: { number?: string;
         </div>
 
         <div className="col-span-4 md:col-span-6 lg:col-span-6 lg:col-start-7">
-          <Media id="storeFront" sizes="(min-width: 1024px) 640px, 100vw" aspect="aspect-[16/10]" />
+          <Media id="storeFront" sizes="(min-width: 1440px) 660px, (min-width: 768px) 48vw, 100vw" aspect="aspect-[16/10]" />
           <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
             <div>
               <dt className="eyebrow flex items-center gap-2 text-accent">

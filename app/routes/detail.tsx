@@ -38,7 +38,6 @@ export default function Detail() {
         titleLines={page.titleLines}
         intro={page.intro}
         media={page.media}
-        markStock={page.markHeroStock}
         world={page.world}
         breadcrumbs={crumbs}
       />

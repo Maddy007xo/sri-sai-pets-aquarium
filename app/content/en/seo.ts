@@ -12,7 +12,7 @@ export const pageSeo = {
   home: {
     title: "Sri Sai Pets & Aquarium — Pets, Aquariums & Pet Grooming in Tiruvannamalai",
     description:
-      "A pet shop and aquarium in Chettikulam, Tiruvannamalai — pets and aquarium fish, pet food and accessories, aquarium setup and maintenance, and pet grooming and bathing.",
+      "A pet shop and aquarium on Polur Road, Tiruvannamalai — pets and aquarium fish, pet food and accessories, aquarium setup and maintenance, and pet grooming and bathing.",
   },
   gallery: {
     title: "Gallery | Sri Sai Pets & Aquarium, Tiruvannamalai",
@@ -27,7 +27,7 @@ export const pageSeo = {
   contact: {
     title: "Contact & Directions | Sri Sai Pets & Aquarium, Tiruvannamalai",
     description:
-      "Find Sri Sai Pets & Aquarium at Chettikulam, Annamalai R.F., Tiruvannamalai. Opening hours, phone, directions and an enquiry form for pets, aquariums and pet grooming.",
+      "Find Sri Sai Pets & Aquarium on Polur Road, opposite Tamilnadu Hotel, Tiruvannamalai. Hours, phone, directions and an enquiry form for pets, aquariums and pet grooming.",
   },
   notFound: {
     title: "Page not found | Sri Sai Pets & Aquarium",

@@ -30,36 +30,35 @@ export const meta: Route.MetaFunction = () =>
 /* ── Data for the tile ─────────────────────────────────────────────────── */
 
 const PALETTE = [
-  { name: "Deep Navy", token: "abyss", hex: "#071421", role: "Dark sections, footer, primary button", dark: true },
-  { name: "Dark Ocean", token: "ocean", hex: "#0B2433", role: "Raised surfaces on dark", dark: true },
-  { name: "Premium Blue", token: "current", hex: "#0B5C78", role: "Links, focus, button hover (light)", dark: true },
-  { name: "Aquatic Teal", token: "lumen", hex: "#00AFC1", role: "Accent on dark only — never text on light", dark: false },
-  { name: "Soft Aqua", token: "mist", hex: "#DDF7F7", role: "Rare tints, selection, hover on dark", dark: false },
+  { name: "Plum", token: "abyss", hex: "#4A2259", role: "Dark sections, footer", dark: true },
+  { name: "Deep Plum", token: "ocean", hex: "#381844", role: "Raised surfaces on dark", dark: true },
+  { name: "Bright Plum", token: "current", hex: "#6D3682", role: "Links, labels, focus (light)", dark: true },
+  { name: "Lilac", token: "lumen", hex: "#CDB2F0", role: "Aquatics accent on dark only", dark: false },
+  { name: "Pale Lilac", token: "mist", hex: "#ECDFF5", role: "Rare tints, selection, hover", dark: false },
   { name: "White", token: "white", hex: "#FFFFFF", role: "Cards, form surfaces", dark: false },
-  { name: "Warm Off-White", token: "canvas", hex: "#F6F7F5", role: "Primary light background", dark: false },
-  { name: "Charcoal", token: "ink", hex: "#182127", role: "Body text on light", dark: true },
-  { name: "Champagne Sand", token: "sand", hex: "#C9B99A", role: "Labels & hairlines on dark only", dark: false },
-  { name: "Linen", token: "linen", hex: "#F3EEE6", role: "Warm background — pet & lifestyle sections", dark: false },
-  { name: "Clay", token: "clay", hex: "#8F5530", role: "Pets accent on light & linen", dark: true },
-  { name: "Amber", token: "amber", hex: "#E0A878", role: "Pets accent on dark", dark: false },
-  { name: "Cream", token: "cream", hex: "#EDE6DA", role: "Pet Spa & Care background", dark: false },
-  { name: "Bronze", token: "bronze", hex: "#6E5B3E", role: "Care accent on light", dark: true },
+  { name: "Lavender White", token: "canvas", hex: "#F8F4FB", role: "Primary light background", dark: false },
+  { name: "Ink", token: "ink", hex: "#2B1A33", role: "Body text on light", dark: true },
+  { name: "Marigold", token: "sand", hex: "#F2A900", role: "Buttons; labels on dark. Never text on light", dark: false },
+  { name: "Soft Lavender", token: "linen", hex: "#EFE5F6", role: "Pet & lifestyle sections", dark: false },
+  { name: "Dark Gold", token: "clay", hex: "#8A5600", role: "Pets accent on light", dark: true },
+  { name: "Light Marigold", token: "amber", hex: "#FFC34D", role: "Stars, button hover, Pets accent on dark", dark: false },
+  { name: "Pale Marigold", token: "cream", hex: "#FFF3D1", role: "Pet Spa & Care background", dark: false },
+  { name: "Deep Gold", token: "bronze", hex: "#7D4F00", role: "Care accent on light", dark: true },
 ];
 
 const CONTRAST = [
-  { pair: "Charcoal on Off-White", ratio: "15.2", pass: "AAA" },
-  { pair: "Stone (secondary) on Off-White", ratio: "7.1", pass: "AAA" },
-  { pair: "Premium Blue on Off-White", ratio: "6.9", pass: "AA" },
-  { pair: "Off-White on Deep Navy", ratio: "17.3", pass: "AAA" },
-  { pair: "Haze (secondary) on Deep Navy", ratio: "8.9", pass: "AAA" },
-  { pair: "Sand on Deep Navy", ratio: "9.6", pass: "AAA" },
-  { pair: "Teal on Deep Navy", ratio: "7.0", pass: "AAA" },
-  { pair: "Teal on White", ratio: "2.7", pass: "Fail — not for text" },
-  { pair: "Sand on Off-White", ratio: "1.8", pass: "Fail — not for text" },
-  { pair: "Clay on Linen", ratio: "5.2", pass: "AA" },
-  { pair: "Bark (secondary) on Linen", ratio: "6.6", pass: "AA" },
-  { pair: "Amber on Deep Navy", ratio: "8.9", pass: "AAA" },
-  { pair: "Bronze on Linen", ratio: "5.6", pass: "AA" },
+  { pair: "Ink on Lavender White", ratio: "14.8", pass: "AAA" },
+  { pair: "Stone (secondary) on Lavender White", ratio: "6.9", pass: "AA" },
+  { pair: "Bright Plum on Lavender White", ratio: "7.7", pass: "AAA" },
+  { pair: "Lavender White on Plum", ratio: "11.6", pass: "AAA" },
+  { pair: "Haze (secondary) on Plum", ratio: "7.8", pass: "AAA" },
+  { pair: "Marigold on Plum", ratio: "6.2", pass: "AA" },
+  { pair: "Dark plum on Marigold (buttons)", ratio: "8.5", pass: "AAA" },
+  { pair: "Marigold on White", ratio: "2.0", pass: "Fail — not for text" },
+  { pair: "Bright Plum on Soft Lavender", ratio: "6.8", pass: "AA" },
+  { pair: "Bark (secondary) on Soft Lavender", ratio: "6.6", pass: "AA" },
+  { pair: "Light Marigold on Plum", ratio: "7.9", pass: "AAA" },
+  { pair: "Deep Gold on Pale Marigold", ratio: "6.3", pass: "AA" },
 ];
 
 const TYPE_SCALE = [
@@ -178,8 +177,8 @@ export default function DesignSystem() {
           <Eyebrow number="P1">Design Foundation · Style Tile</Eyebrow>
           <TextReveal as="h1" onMount lines={["Living spaces.", "Living companions."]} className="mt-8 font-display text-display text-fg" lineClassName={(i) => (i === 1 ? "block italic font-light pl-[0.8em]" : "block")} />
           <p className="mt-10 max-w-[56ch] text-lead text-fg-muted">
-            The visual language for Sri Sai Pets &amp; Aquarium: one premium brand, three connected pillars. Warm linen and clay for pet life,
-            deep navy and teal for aquatic life, soft cream and bronze for pet care — on a shared editorial base of off-white, generous space and serif headlines.
+            The visual language for Sri Sai Pets &amp; Aquarium: one premium brand, three connected pillars. Gold for pet life,
+            plum and lilac for aquatic life, pale marigold for pet care — on a shared editorial base of lavender white, generous space and serif headlines.
           </p>
           <nav aria-label="Style tile sections" className="mt-10">
             <ul className="flex flex-wrap gap-x-8 gap-y-1 text-sm text-fg-muted">
@@ -196,7 +195,7 @@ export default function DesignSystem() {
       </header>
 
       {/* 01 Colour */}
-      <DsSection number="01" title="Colour" intro="Mostly off-white and deep navy, with water as a restrained accent. Sections switch theme; components read semantic roles, so the same component works on light and dark.">
+      <DsSection number="01" title="Colour" intro="Mostly lavender white and plum, with marigold for buttons. Sections switch theme; components read semantic roles, so the same component works on light and dark.">
         <div className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-9">
           {PALETTE.map((c) => (
             <div key={c.token} className="flex flex-col bg-bg">
@@ -244,12 +243,12 @@ export default function DesignSystem() {
             <Panel theme="light" label="Light section">
               <p className="font-display text-3xl">Aa</p>
               <p className="mt-2 text-sm text-fg-muted">bg canvas · fg ink</p>
-              <p className="mt-6 text-sm text-accent">Accent → Premium Blue</p>
+              <p className="mt-6 text-sm text-accent">Accent → Bright Plum</p>
             </Panel>
             <Panel theme="dark" label="Dark section">
               <p className="font-display text-3xl">Aa</p>
               <p className="mt-2 text-sm text-fg-muted">bg abyss · fg canvas</p>
-              <p className="mt-6 text-sm text-accent">Accent → Sand</p>
+              <p className="mt-6 text-sm text-accent">Accent → Marigold</p>
             </Panel>
           </div>
         </div>
@@ -285,7 +284,7 @@ export default function DesignSystem() {
           </div>
           <div>
             <p className="eyebrow text-fg-muted">Caption</p>
-            <p className="mt-4 border-t border-line pt-3 text-xs text-fg-muted">Planted aquarium detail · Illustrative image</p>
+            <p className="mt-4 border-t border-line pt-3 text-xs text-fg-muted">Planted aquarium detail</p>
           </div>
         </div>
       </DsSection>
@@ -425,7 +424,7 @@ export default function DesignSystem() {
               </div>
               <Media id="storeFront" sizes="200px" aspect="aspect-square" />
             </div>
-            <p className="mt-4 text-xs text-fg-muted">Left: real Sri Sai content · Right: “coming soon” placeholder frame. Stock photos carry an “Illustrative image” label and are never shown as Sri Sai’s own.</p>
+            <p className="mt-4 text-xs text-fg-muted">Real Sri Sai photos: Instagram and the storefront.</p>
           </Panel>
         </div>
       </DsSection>

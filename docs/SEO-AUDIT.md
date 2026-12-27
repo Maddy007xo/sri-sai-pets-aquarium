@@ -9,7 +9,7 @@ This is consistent everywhere and is taken from `app/config/site.ts` (see `docs/
 | | |
 |---|---|
 | Name | Sri Sai Pets & Aquarium |
-| Address | Chettikulam, Annamalai R.F., Tamil Nadu 606601 (locality: Tiruvannamalai) |
+| Address | No. 22-G-/62, Polur Road, Opp. Tamilnadu Hotel, Tiruvannamalai 606601 (changed 27 Dec 2026) |
 | Phone | +91 93603 65551 |
 | Hours | Mon–Fri 10:00–21:30 · Sat 10:00–22:00 · Sun 10:00–21:00 |
 | Social | Instagram @_sai_pets_ (the stored, verified URL); Google Business Profile |
@@ -49,7 +49,7 @@ These were already correct: prerendered HTML (the metadata is not added by JavaS
   - `robots.txt` allows everything and references the sitemap. The build **fails** on malformed JSON-LD, or on an indexable page with a missing or foreign canonical.
 - **Noindex pages:** these have no canonical tag.
 - **Breadcrumbs:** these use the pillar's own name ("Home → Pet Spa & Care → Pet Grooming").
-- **Local context:** the enquiry band on every page reads "Chettikulam, Annamalai R.F., Tiruvannamalai, Tamil Nadu 606601", and the footer address adds "Tiruvannamalai". No new service areas or landmarks were added.
+- **Local context:** the enquiry band on every page shows the full address, as does the footer. No new service areas or landmarks were added.
 
 ## 4. Indexable routes and metadata (from the built HTML)
 

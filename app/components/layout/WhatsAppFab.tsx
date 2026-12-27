@@ -16,7 +16,7 @@ export function WhatsAppFab() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ui.whatsappUs}
-        className="group fixed bottom-[9.25rem] right-8 z-30 hidden h-14 items-center overflow-hidden rounded-[var(--radius-hair)] bg-abyss text-canvas shadow-[0_18px_40px_-18px_rgb(7_20_33/0.55)] ring-1 ring-white/10 transition-colors duration-[var(--duration-ui)] hover:bg-ocean lg:flex"
+        className="group fixed bottom-[9.25rem] right-8 z-30 hidden h-14 items-center overflow-hidden rounded-[var(--radius-hair)] bg-whatsapp text-whatsapp-fg shadow-[0_18px_40px_-18px_color-mix(in_srgb,var(--color-scrim)_55%,transparent)] ring-1 ring-white/10 transition-colors duration-[var(--duration-ui)] hover:bg-whatsapp-hover lg:flex"
       >
         <span className="grid size-14 place-items-center">
           <WhatsAppIcon className="size-5" />

@@ -22,8 +22,8 @@ const BEAMS = [
 
 /** Warm or soft washes keep each photograph inside the brand palette. */
 const WASH: Record<Exclude<World, "aquatics">, string> = {
-  pets: "bg-[radial-gradient(120%_80%_at_30%_20%,rgb(224_168_120/0.18),transparent_60%)]",
-  care: "bg-[radial-gradient(120%_80%_at_60%_20%,rgb(237_230_218/0.16),transparent_60%)]",
+  pets: "bg-[radial-gradient(120%_80%_at_30%_20%,color-mix(in_srgb,var(--color-amber)_18%,transparent),transparent_60%)]",
+  care: "bg-[radial-gradient(120%_80%_at_60%_20%,color-mix(in_srgb,var(--color-cream)_16%,transparent),transparent_60%)]",
 };
 
 const DOT: Record<World, string> = { pets: "bg-amber", aquatics: "bg-lumen", care: "bg-sand" };
@@ -51,7 +51,7 @@ function Panel({ world, media, priority }: { world: World; media: PanelMedia; pr
                   left: b.left,
                   width: b.width,
                   opacity: 0.25,
-                  background: "linear-gradient(to bottom, rgb(221 247 247 / 0.5), rgb(0 175 193 / 0.1) 55%, transparent 85%)",
+                  background: "linear-gradient(to bottom, color-mix(in srgb, var(--color-mist) 50%, transparent), color-mix(in srgb, var(--color-lumen) 10%, transparent) 55%, transparent 85%)",
                   "--beam-rotate": b.rotate,
                   "--beam-duration": b.duration,
                   "--beam-shift": b.shift,
@@ -106,8 +106,8 @@ export function Hero({
         ))}
       </div>
       {/* Legibility */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-abyss via-abyss/60 to-abyss/25 lg:via-abyss/40 lg:to-abyss/10" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-abyss/60 to-transparent" />
+      <div aria-hidden="true" className="overlay-hero absolute inset-0 -z-10 bg-gradient-to-t from-scrim via-scrim/60 to-scrim/25 lg:via-scrim/40 lg:to-scrim/10" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-scrim/60 to-transparent" />
 
       <div className="container-site flex flex-1 flex-col justify-end pt-28 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pt-32 lg:pb-10">
         <p className="reveal-fade eyebrow flex items-center gap-4 text-sand" style={{ animationDelay: "0.1s" }}>

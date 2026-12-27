@@ -31,7 +31,7 @@ export default function Pillar() {
 
   return (
     <>
-      <PageHero eyebrow={page.eyebrow} titleLines={page.titleLines} intro={page.intro} media={page.media} markStock world={page.key} breadcrumbs={[{ label: page.eyebrow, path: page.path }]} />
+      <PageHero eyebrow={page.eyebrow} titleLines={page.titleLines} intro={page.intro} media={page.media} world={page.key} breadcrumbs={[{ label: page.eyebrow, path: page.path }]} />
 
       {isSpa ? (
         <>

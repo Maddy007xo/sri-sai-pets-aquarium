@@ -140,7 +140,7 @@ export function EditorialSplit({ id, feature, theme = "warm", reverse }: { id: s
     <section data-theme={theme} aria-labelledby={id} className="py-20 md:py-28">
       <div className="container-site grid items-center gap-10 md:grid-cols-2 md:gap-16">
         <div className={cn(reverse && "md:order-2")}>
-          <Media id={feature.media} sizes="(min-width: 768px) 50vw, 100vw" aspect="aspect-[4/3] md:aspect-[5/4]" reveal markStock={feature.markStock} />
+          <Media id={feature.media} sizes="(min-width: 768px) 50vw, 100vw" aspect="aspect-[4/3] md:aspect-[5/4]" reveal />
         </div>
         <div>
           <Eyebrow>{feature.eyebrow}</Eyebrow>
@@ -207,8 +207,10 @@ export function EnquiryCTA({
             </h2>
             <p className="mt-5 max-w-[48ch] text-lead text-fg-muted">{body}</p>
             <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-muted">
-              <MapPin aria-hidden="true" strokeWidth={1.5} className="size-4 text-accent" />
-              <span>{[site.address.lines[0], site.address.city, ...site.address.lines.slice(1)].join(", ")}</span>
+              <span className="flex items-start gap-3">
+                <MapPin aria-hidden="true" strokeWidth={1.5} className="mt-0.5 size-4 shrink-0 text-accent" />
+                <span>{site.address.lines.join(", ")}</span>
+              </span>
               <a href={site.google.directions} target="_blank" rel="noopener noreferrer" className="link-underline text-fg">
                 Get directions<span className="sr-only"> (opens Google Maps)</span>
               </a>

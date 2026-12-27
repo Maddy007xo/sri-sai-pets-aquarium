@@ -113,7 +113,7 @@ export function CallbackForm({ draft, onDraft, summary, onSent, onSkip }: Props)
         </p>
       ) : null}
       <div className="flex flex-wrap gap-2">
-        <button type="submit" disabled={state === "sending"} className="min-h-11 flex-1 cursor-pointer rounded-full bg-abyss px-5 text-sm font-semibold text-white transition-colors hover:bg-clay disabled:opacity-60">
+        <button type="submit" disabled={state === "sending"} className="min-h-11 flex-1 cursor-pointer rounded-full bg-btn px-5 text-sm font-semibold text-btn-fg transition-colors hover:bg-btn-hover disabled:opacity-60">
           {state === "sending" ? f.sending : f.submit}
         </button>
         <button type="button" onClick={onSkip} className="min-h-11 cursor-pointer rounded-full px-4 text-sm font-semibold text-ink underline underline-offset-4">

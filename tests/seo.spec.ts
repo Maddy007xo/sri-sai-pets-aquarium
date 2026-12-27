@@ -80,7 +80,7 @@ test.describe("technical SEO (pre-rendered HTML)", () => {
       expect(business.telephone).toBe(`+${site.contact.phone}`);
       expect(business.url).toBe(`${site.url}/`);
       expect(business.address).toMatchObject({
-        streetAddress: site.address.lines[0],
+        streetAddress: site.address.street,
         addressLocality: site.address.city,
         postalCode: site.address.postalCode,
         addressCountry: site.address.country,

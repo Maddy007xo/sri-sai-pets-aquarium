@@ -44,7 +44,7 @@ const CELL_ASPECT = ["aspect-[4/3]", "aspect-[4/5]", "aspect-[4/5]", "aspect-[16
 
 /**
  * Gallery — real Sri Sai content first (clearly labelled with its source),
- * then illustrative photography that is explicitly marked as such.
+ * then stock photography, introduced as illustrative by the section's text.
  */
 export default function Gallery() {
   const { home } = useContent();
@@ -94,10 +94,7 @@ export default function Gallery() {
               <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:col-span-9 lg:h-[34rem] lg:grid-cols-4 lg:grid-rows-2" aria-label={`${group.title} — illustrative`}>
                 {group.ids.map((id, i) => (
                   <Reveal as="li" key={id} delay={i * 0.05} y={12} className={cn(CELL[i], "lg:h-full")}>
-                    <figure className="h-full">
-                      <Media id={id} sizes={i === 0 ? "(min-width: 1024px) 36vw, 100vw" : i === 3 ? "(min-width: 1024px) 18vw, 100vw" : "(min-width: 1024px) 18vw, 50vw"} aspect={CELL_ASPECT[i]} markStock />
-                      <figcaption className="sr-only">{getMedia(id).alt}</figcaption>
-                    </figure>
+                    <Media id={id} sizes={i === 0 ? "(min-width: 1024px) 36vw, 100vw" : i === 3 ? "(min-width: 1024px) 18vw, 100vw" : "(min-width: 1024px) 18vw, 50vw"} aspect={CELL_ASPECT[i]} />
                   </Reveal>
                 ))}
               </ul>

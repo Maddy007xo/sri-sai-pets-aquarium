@@ -6,7 +6,7 @@
 /* ════════════════════════════════════════════════════════════════════════════
    DESIGN TOKENS — Sri Sai Pets & Aquarium
    Concept: Living Spaces. Living Companions. One brand, three connected pillars —
-   Pet Life (warm clay), Aquatic Life (cool teal) and Pet Care (soft cream & bronze) —
+   Pet Life (gold), Aquatic Life (plum & lilac) and Pet Care (pale marigold) —
    on a shared editorial base.
    Layer 1: primitive brand colours      (@theme)
    Layer 2: semantic, theme-aware roles  (:root / [data-theme="dark"])
@@ -14,26 +14,34 @@
    ════════════════════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* Primitive palette */
-  --color-abyss: #071421; /* Deep Navy */
-  --color-ocean: #0b2433; /* Dark Ocean */
-  --color-current: #0b5c78; /* Premium Blue */
-  --color-lumen: #00afc1; /* Aquatic Teal — accent on dark only */
-  --color-mist: #ddf7f7; /* Soft Aqua */
+  /* Primitive palette — Plum & Marigold */
+  --color-abyss: #4a2259; /* Plum — dark sections, footer */
+  --color-ocean: #381844; /* Deep plum — raised surfaces on dark */
+  --color-current: #6d3682; /* Bright plum — links, labels, focus on light */
+  --color-lumen: #cdb2f0; /* Lilac — Aquatics on dark */
+  --color-mist: #ecdff5; /* Pale lilac — selection, hover tints */
   --color-white: #ffffff;
-  --color-canvas: #f6f7f5; /* Warm Off-White */
-  --color-ink: #182127; /* Charcoal */
-  --color-sand: #c9b99a; /* Champagne / Sand */
-  --color-stone: #4a555c; /* Secondary text on light (7.1:1 on canvas) */
-  --color-haze: #a9b6bd; /* Secondary text on dark (8.9:1 on abyss) */
-  --color-linen: #f3eee6; /* Warm off-white — pet & lifestyle sections */
-  --color-clay: #8f5530; /* Warm accent — Pets world (5.2:1 on linen) */
-  --color-amber: #e0a878; /* Warm accent on dark (8.9:1 on abyss) */
-  --color-bark: #5a534b; /* Secondary text on linen (6.6:1) */
-  --color-cream: #ede6da; /* Soft background — Pet Spa & Care sections */
-  --color-bronze: #6e5b3e; /* Care accent on light (5.6:1 on linen) */
+  --color-canvas: #f8f4fb; /* Lavender white */
+  --color-ink: #2b1a33; /* Body text on light */
+  --color-sand: #f2a900; /* Marigold — labels on dark, buttons. Never text on light (1.9:1) */
+  --color-stone: #5d4f68; /* Secondary text on light */
+  --color-haze: #d6c7e0; /* Secondary text on dark */
+  --color-linen: #efe5f6; /* Soft lavender — pet & lifestyle sections */
+  --color-clay: #8a5600; /* Dark gold — Pets on light */
+  --color-amber: #ffc34d; /* Light marigold — stars, Pets on dark, button hover */
+  --color-bark: #5a4a65; /* Secondary text on lavender */
+  --color-cream: #fff3d1; /* Pale marigold — Pet Spa & Care sections */
+  --color-bronze: #7d4f00; /* Deep gold — Care on light */
+  --color-scrim: #1c0a25; /* Photo overlays, photo backdrops and shadows */
+  --overlay-hero: 43%; /* Extra overlay strength behind text on photos */
+  --overlay-card: 67%;
+  --color-whatsapp: var(--color-sand); /* Floating WhatsApp button */
+  --color-whatsapp-fg: #2a1034;
+  --color-whatsapp-hover: var(--color-amber);
+  --color-bubble: var(--color-sand); /* Noah's speech bubble */
+  --color-bubble-fg: #2a1034;
   --color-error-light: #b3261e;
-  --color-error-dark: #ffb4ab;
+  --color-error-dark: #ffc9c4;
 
   /* Typography */
   --font-display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -76,6 +84,13 @@
   --duration-reveal: 1000ms;
 }
 
+/* Buttons look the same on every background. */
+:root {
+  --btn-bg: var(--color-sand);
+  --btn-fg: #2a1034;
+  --btn-bg-hover: var(--color-amber);
+}
+
 /* Semantic roles, switched per section with data-theme="dark". */
 :root,
 [data-theme="light"] {
@@ -83,14 +98,11 @@
   --bg-raised: var(--color-white);
   --fg: var(--color-ink);
   --fg-muted: var(--color-stone);
-  --line: rgb(24 33 39 / 0.14);
-  --line-strong: rgb(24 33 39 / 0.32);
+  --line: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-ink) 32%, transparent);
   --accent: var(--color-current);
   --focus: var(--color-current);
   --error: var(--color-error-light);
-  --btn-bg: var(--color-abyss);
-  --btn-fg: var(--color-white);
-  --btn-bg-hover: var(--color-current);
   --world-pets: var(--color-clay);
   --world-aquatics: var(--color-current);
   --world-care: var(--color-bronze);
@@ -102,14 +114,11 @@
   --bg-raised: var(--color-white);
   --fg: var(--color-ink);
   --fg-muted: var(--color-bark);
-  --line: rgb(90 83 75 / 0.18);
-  --line-strong: rgb(90 83 75 / 0.38);
-  --accent: var(--color-clay);
-  --focus: var(--color-clay);
+  --line: color-mix(in srgb, var(--color-bark) 18%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-bark) 38%, transparent);
+  --accent: var(--color-current);
+  --focus: var(--color-current);
   --error: var(--color-error-light);
-  --btn-bg: var(--color-abyss);
-  --btn-fg: var(--color-white);
-  --btn-bg-hover: var(--color-clay);
   --world-pets: var(--color-clay);
   --world-aquatics: var(--color-current);
   --world-care: var(--color-bronze);
@@ -121,14 +130,11 @@
   --bg-raised: var(--color-white);
   --fg: var(--color-ink);
   --fg-muted: var(--color-bark);
-  --line: rgb(90 83 75 / 0.2);
-  --line-strong: rgb(90 83 75 / 0.4);
+  --line: color-mix(in srgb, var(--color-bark) 20%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-bark) 40%, transparent);
   --accent: var(--color-bronze);
   --focus: var(--color-bronze);
   --error: var(--color-error-light);
-  --btn-bg: var(--color-abyss);
-  --btn-fg: var(--color-white);
-  --btn-bg-hover: var(--color-bronze);
   --world-pets: var(--color-clay);
   --world-aquatics: var(--color-current);
   --world-care: var(--color-bronze);
@@ -139,14 +145,11 @@
   --bg-raised: var(--color-ocean);
   --fg: var(--color-canvas);
   --fg-muted: var(--color-haze);
-  --line: rgb(246 247 245 / 0.14);
-  --line-strong: rgb(246 247 245 / 0.34);
+  --line: color-mix(in srgb, var(--color-canvas) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--color-canvas) 34%, transparent);
   --accent: var(--color-sand);
-  --focus: var(--color-lumen);
+  --focus: var(--color-sand);
   --error: var(--color-error-dark);
-  --btn-bg: var(--color-canvas);
-  --btn-fg: var(--color-abyss);
-  --btn-bg-hover: var(--color-mist);
   --world-pets: var(--color-amber);
   --world-aquatics: var(--color-lumen);
   --world-care: var(--color-sand);
@@ -191,6 +194,33 @@
   column-gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
   @media (width >= 48rem) {
     grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Extra overlay behind text on photos; its strength is set by the theme.
+   It fades out where there is no text, so the photo stays clear there. */
+@utility overlay-hero {
+  --tint: color-mix(in srgb, var(--color-scrim) var(--overlay-hero), transparent);
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--tint) 72%, transparent);
+    @media (width >= 64rem) {
+      background: linear-gradient(to right, var(--tint) 30%, transparent 68%), linear-gradient(to top, var(--tint) 12%, transparent 42%);
+    }
+  }
+}
+@utility overlay-card {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, color-mix(in srgb, var(--color-scrim) var(--overlay-card), transparent) var(--reach, 45%), transparent calc(var(--reach, 45%) + 33%));
   }
 }
 

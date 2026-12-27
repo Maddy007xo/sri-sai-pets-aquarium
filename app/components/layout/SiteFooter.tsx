@@ -49,7 +49,6 @@ export function SiteFooter() {
                     {l}
                   </span>
                 ))}
-                <span className="block text-fg-muted">{site.address.city}</span>
               </address>
               <a href={site.google.directions} target="_blank" rel="noopener noreferrer" className={link}>
                 Get directions

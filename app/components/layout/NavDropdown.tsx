@@ -89,7 +89,7 @@ export function NavDropdown({ group }: { group: NavGroup }) {
         id={panelId}
         data-theme="light"
         hidden={!open}
-        className="absolute left-1/2 top-full z-50 mt-2 w-80 -translate-x-1/2 border border-line bg-bg-raised p-2 shadow-[0_24px_48px_-24px_rgb(7_20_33/0.35)]"
+        className="absolute left-1/2 top-full z-50 mt-2 w-80 -translate-x-1/2 border border-line bg-bg-raised p-2 shadow-[0_24px_48px_-24px_color-mix(in_srgb,var(--color-scrim)_35%,transparent)]"
       >
         {summary ? (
           <p className="border-b border-line px-4 pt-3 pb-4 text-sm leading-snug text-fg-muted">
