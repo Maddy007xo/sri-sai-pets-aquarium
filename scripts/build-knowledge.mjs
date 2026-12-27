@@ -23,7 +23,7 @@ const add = (text) => {
 add(`# ${site.name}`);
 add(`${site.descriptor}. Tagline: ${site.tagline}.`);
 add(`The owner has ${site.experience.years} years of experience in the ${site.experience.field}.`);
-add(`Address: ${site.address.lines.join(", ")} (${site.address.city}).`);
+add(`Address: ${site.address.lines.join(", ")}.`);
 add(`Phone and WhatsApp: ${site.contact.phoneDisplay}. Instagram: ${site.social.instagram.handle}.`);
 for (const h of site.hours) add(`Opening hours, ${h.days}: ${h.hours}`);
 add("There is no online shop or online payment on the website.");

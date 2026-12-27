@@ -58,14 +58,29 @@ test("no email address or email placeholder is shown publicly", async ({ page })
   }
 });
 
-test("the missing storefront photo is a designed 'coming soon' frame, not a broken image", async ({ page }) => {
-  await page.goto("/contact", { waitUntil: "networkidle" });
-  const frame = page.locator('[data-media-id="storeFront"]');
-  await expect(frame).toHaveAttribute("data-asset-status", "placeholder");
-  await expect(frame).toContainText("Real Sri Sai storefront photo coming soon");
-  await expect(frame).not.toContainText(/image required/i);
-  const box = (await frame.boundingBox())!;
-  expect(box.height).toBeGreaterThan(150);
+test("the storefront photo shows beside the address, undistorted, with the name board in view", async ({ page }) => {
+  for (const [path, section] of [["/", "visit-title"], ["/contact", "contact-map"]]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    const frame = page.locator(`section[aria-labelledby="${section}"] [data-media-id="storeFront"]`);
+    await frame.scrollIntoViewIfNeeded();
+    const img = frame.getByRole("img", { name: "Sri Sai Pets & Aquarium storefront", exact: true });
+    await expect(img).toBeVisible();
+    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+    await expect(frame).toHaveText("");
+    // The part of the photo inside the frame, as fractions of its full width and height.
+    const seen = await img.evaluate((i: HTMLImageElement) => {
+      const { width: w, height: h } = i.getBoundingClientRect();
+      const s = getComputedStyle(i);
+      const scale = Math.max(w / i.naturalWidth, h / i.naturalHeight);
+      const at = parseFloat(s.objectPosition) / 100;
+      const shown = w / (i.naturalWidth * scale);
+      return { fit: s.objectFit, left: (1 - shown) * at, right: (1 - shown) * at + shown, height: h / (i.naturalHeight * scale) };
+    });
+    expect(seen.fit, path).toBe("cover");
+    expect(seen.height, path).toBeGreaterThan(0.97);
+    expect(seen.left, path).toBeLessThanOrEqual(0.235); // left end of the name board
+    expect(seen.right, path).toBeGreaterThanOrEqual(0.685); // right end of the name board
+  }
 });
 
 test("the logo comes from one place and the placeholder is used consistently", async ({ page }) => {
@@ -86,14 +101,15 @@ test("Pet Spa images never name an animal type, even in alt text", async ({ page
   }
 });
 
-test("real photos are shown without the illustrative label; stock always carries it", async ({ page }) => {
-  await page.goto("/gallery", { waitUntil: "networkidle" });
-  await scrollThrough(page);
+test("no photo carries a stock label, and only real photos sit under From our store", async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const path of ["/", "/about", "/pets", "/pets/dogs", "/aquatics", "/pet-spa", "/pet-spa/grooming", "/gallery"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await scrollThrough(page);
+    await expect(page.getByText("Illustrative image", { exact: true }), path).toHaveCount(0);
+  }
   const real = page.locator('section[aria-labelledby="real-title"] [data-asset-status]');
   for (const s of await real.evaluateAll((els) => els.map((e) => e.getAttribute("data-asset-status")))) expect(s).toBe("real");
-  await expect(page.locator('section[aria-labelledby="real-title"]').getByText("Illustrative image", { exact: true })).toHaveCount(0);
-  const stock = page.locator('section[aria-labelledby="gallery-illustrative"] [data-asset-status="stock"]');
-  const n = await stock.count();
-  expect(n).toBeGreaterThan(0);
-  await expect(page.locator('section[aria-labelledby="gallery-illustrative"]').getByText("Illustrative image", { exact: true })).toHaveCount(n);
+  // Stock photos stay in their own gallery section, apart from the shop's photos.
+  expect(await page.locator('section[aria-labelledby="gallery-illustrative"] [data-asset-status="stock"]').count()).toBeGreaterThan(0);
 });

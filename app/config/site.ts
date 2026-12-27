@@ -83,10 +83,10 @@ export const site = {
     email: null as string | null,
   },
 
-  /** Verified — exactly as listed on Google. */
+  /** As painted on the shop's name board; confirmed by the owner on 27 Dec 2026. `geo` is Google's pin. */
   address: {
-    lines: ["Chettikulam, Annamalai R.F.", "Tamil Nadu 606601"],
-    locality: "Chettikulam",
+    lines: ["No. 22-G-/62, Polur Road", "Opp. Tamilnadu Hotel", "Tiruvannamalai 606601"],
+    street: "No. 22-G-/62, Polur Road, Opp. Tamilnadu Hotel",
     city: "Tiruvannamalai",
     region: "Tamil Nadu",
     postalCode: "606601",

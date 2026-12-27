@@ -13,10 +13,9 @@
  *                     label; featured in "From our store" when it has a `label`.
  *   • "stock"       — licensed stock (Unsplash / Pexels), stored locally. NEVER
  *                     presented as Sri Sai's store, pets, customers, staff or
- *                     work; carries an "Illustrative image" label wherever a page
- *                     asks for it and sits under "Illustrative imagery" in the
- *                     Gallery. Every stock entry must have a full `source`.
- *   • "placeholder" — no photo yet (the storefront): a designed "coming soon"
+ *                     work; in the Gallery it sits under "Illustrative imagery".
+ *                     Every stock entry must have a full `source`.
+ *   • "placeholder" — no photo yet: a designed "coming soon"
  *                     frame at the size the real photo will use (no layout shift).
  *
  *  HOW TO REPLACE A STOCK IMAGE WITH A REAL ONE
@@ -25,7 +24,6 @@
  *      small original add `&maxw=<its width>` so it is never upscaled).
  *   3. Set status: "real", update `alt`, and set `source` to where it came from.
  *   4. Optionally add `label` (and `href`) so it is featured in the Gallery.
- *  The storefront works the same way: add `picture`, set status "real".
  *  Stock files live in app/assets/images/stock/{pets,aquatics,spa,editorial}/;
  *  AVIF, WebP and JPEG sizes are generated at build time (vite-imagetools).
  *  Sizes: photos that are never shown full-width (cards, splits, gallery) are
@@ -37,6 +35,7 @@ import type { Picture } from "vite-imagetools";
 
 // ── Real Sri Sai content ─────────────────────────────────────────────────────
 import storeAccessoriesAisle from "~/assets/images/sri-sai/store-accessories-aisle.jpg?responsive&maxw=1280";
+import storefrontPhoto from "~/assets/images/sri-sai/storefront.jpg?responsive&maxw=1600";
 import igPersianKitten from "~/assets/images/sri-sai/instagram-persian-kitten.jpg?responsive&maxw=361";
 import igSmallHabitat from "~/assets/images/sri-sai/instagram-small-habitat.jpg?responsive&maxw=361";
 import coralTankPhoto from "~/assets/images/sri-sai/gallery/coral-branch-tank.jpg?responsive&maxw=1600";
@@ -481,11 +480,13 @@ export const media = {
 
   // ── Placeholder ───────────────────────────────────────────────────────────
   storeFront: {
-    alt: "The Sri Sai Pets & Aquarium storefront",
+    picture: storefrontPhoto,
+    alt: "Sri Sai Pets & Aquarium storefront",
     required: "Shopfront photo — so visitors recognise the store when they arrive",
-    status: "placeholder",
-    label: "Our storefront",
-    placeholder: "Real Sri Sai storefront photo coming soon",
+    status: "real",
+    // Keeps the name board and entrance in view when a frame trims the sides.
+    focus: "42% 50%",
+    source: { provider: "Photo supplied by the owner, 27 Dec 2026", url: "Home and Contact, Visit the store" },
   },
 } satisfies Record<string, MediaAsset>;
 

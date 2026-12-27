@@ -78,8 +78,6 @@ export interface SplitFeature {
   title: string;
   body: string;
   media: MediaId;
-  /** Show the "Illustrative image" label while the photo is stock. */
-  markStock?: boolean;
   /** Optional verbatim review excerpt shown with the feature. */
   quote?: { text: string; reviewer: string };
   cta?: { label: string; path: string };
@@ -114,8 +112,6 @@ export interface DetailPage {
   titleLines: readonly string[];
   intro: string;
   media: MediaId;
-  /** Label the hero photo as illustrative (use when it sits next to a service claim). */
-  markHeroStock?: boolean;
   cardSummary: string;
   highlightsTitle: string;
   highlights: Highlight[];

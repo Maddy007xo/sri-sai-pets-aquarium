@@ -75,7 +75,7 @@ export function NoahChat() {
       ) : (
         <div hidden={!ready} className="noah-dock fixed z-30">
           {bubble && !hop ? (
-            <p aria-hidden="true" className="noah-bubble pointer-events-none absolute w-max rounded-2xl rounded-br-sm bg-white px-3.5 py-2 text-[0.8125rem] font-semibold text-ink shadow-[0_12px_28px_-12px_rgb(7_20_33/0.5)] lg:text-sm">
+            <p aria-hidden="true" className="noah-bubble pointer-events-none absolute w-max rounded-2xl rounded-br-sm bg-bubble px-3.5 py-2 text-[0.8125rem] font-semibold text-bubble-fg shadow-[0_12px_28px_-12px_color-mix(in_srgb,var(--color-scrim)_50%,transparent)] lg:text-sm">
               {chat.bubble}
             </p>
           ) : null}

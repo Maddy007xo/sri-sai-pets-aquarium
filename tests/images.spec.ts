@@ -49,18 +49,6 @@ test("the storefront is never a stock photo", async ({ page }) => {
   }
 });
 
-test("stock spa photos are always labelled illustrative on the Pet Spa pages", async ({ page }) => {
-  test.setTimeout(60_000);
-  for (const path of ["/pet-spa", "/pet-spa/grooming", "/pet-spa/bathing"]) {
-    await page.goto(path, { waitUntil: "networkidle" });
-    await scrollThrough(page);
-    const frames = page.locator('main [data-asset-status="stock"]');
-    const n = await frames.count();
-    expect(n, path).toBeGreaterThan(0);
-    for (let i = 0; i < n; i++) await expect(frames.nth(i).getByText("Illustrative image", { exact: true }), path).toHaveCount(1);
-  }
-});
-
 test("images keep their reserved aspect ratio (no layout shift, no distortion)", async ({ page }) => {
   // Measure the settled layout: with reduced motion the reveal's temporary zoom is off.
   test.setTimeout(90_000);

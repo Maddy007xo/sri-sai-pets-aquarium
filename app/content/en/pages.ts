@@ -72,7 +72,6 @@ export const pillarPages: PillarPage[] = [
       title: "Help choosing, and caring for, your tank.",
       body: "Customers tell us they value the advice — from choosing fish to keeping a tank well maintained.",
       media: "plantedDetail",
-      markStock: true,
       quote: {
         text: "explain about aquarium how to maintain and how to choose fishes and give proper guidance",
         reviewer: "saravanan Suresh",
@@ -210,7 +209,6 @@ export const detailPages: DetailPage[] = [
       title: "Parrots, lovebirds and pigeons.",
       body: "Ask us what's in when you visit — and for help choosing a cage and feed.",
       media: "birdsLovebirds",
-      markStock: true,
       quote: {
         text: "Wonderful pet shop, especially parrots, love birds, lovely pigeons, color fishes and supplement foods for all your pet needs.",
         reviewer: "Rajan Kalambur",
@@ -256,7 +254,7 @@ export const detailPages: DetailPage[] = [
     title: "Pet Care & Accessories",
     meta: {
       title: "Pet Food & Accessories in Tiruvannamalai | Sri Sai Pets & Aquarium",
-      description: "Pet food, leashes, cages, accessories and care products for every companion — with help choosing and home delivery. Visit the store in Chettikulam, Tiruvannamalai.",
+      description: "Pet food, leashes, cages, accessories and care products for every companion — with help choosing and home delivery. Visit the store on Polur Road, Tiruvannamalai.",
     },
     titleLines: ["Pet care &", "accessories."],
     intro: "Food, accessories and care products for every companion. There's no online shop — visit the store, or ask us what's in.",
@@ -274,7 +272,6 @@ export const detailPages: DetailPage[] = [
       title: "Chosen with you.",
       body: "Not sure what your pet needs? Customers tell us the team is happy to guide them.",
       media: "petAccessories",
-      markStock: true,
       quote: { text: "Variety of pets and pet supplies available at affordable rate", reviewer: "Prabanjani M" },
     },
     enquiry: { title: "Ask about pet care", body: "Tell us what you need and we'll let you know what we have.", whatsapp: "petCare", cta: "Send an Enquiry" },
@@ -307,7 +304,6 @@ export const detailPages: DetailPage[] = [
       title: "Exotic fishes, good care.",
       body: "Visit the store to see what's in the tanks this week.",
       media: "neonTetra",
-      markStock: true,
       quote: { text: "Exotic fishes are available,Reasonable price ,good customer care", reviewer: "Vijaya Kumar Vijaya Kumar" },
     },
     enquiry: { title: "Ask about fish", body: "Tell us about your tank or the fish you're interested in.", whatsapp: "fish", cta: "Send an Enquiry" },
@@ -338,7 +334,6 @@ export const detailPages: DetailPage[] = [
       title: "Set up where it belongs.",
       body: "Sri Sai sets up aquariums at homes and workspaces. Tell us about your space.",
       media: "plantedWithFish",
-      markStock: true,
       cta: { label: "Setup & Maintenance", path: "/aquatics/setup-maintenance" },
     },
     enquiry: { title: "Ask about aquariums", body: "Tell us about your space and what you have in mind.", whatsapp: "aquariums", cta: "Send an Enquiry" },
@@ -369,7 +364,6 @@ export const detailPages: DetailPage[] = [
       title: "Plants, stone and light.",
       body: "A planted tank is a small ecosystem as much as a display. Ask us to help you plan one.",
       media: "rimlessAquascape",
-      markStock: true,
     },
     enquiry: { title: "Plan a planted tank", body: "Tell us about the space and the look you'd like.", whatsapp: "aquascaping", cta: "Send an Enquiry" },
     related: ["aquariums", "setup-maintenance", "aquatic-accessories"],
@@ -399,7 +393,6 @@ export const detailPages: DetailPage[] = [
       title: "Plants, décor and food.",
       body: "Aquarium plants, decorations and fish food — ask us what suits your tank.",
       media: "plantDetail",
-      markStock: true,
     },
     enquiry: { title: "Ask about accessories", body: "Tell us what you need for your tank.", whatsapp: "aquaticAccessories", cta: "Send an Enquiry" },
     heading: "Aquarium Accessories",
@@ -417,7 +410,6 @@ export const detailPages: DetailPage[] = [
     titleLines: ["Set up well.", "Kept well."],
     intro: "Sri Sai sets up aquariums at homes and workspaces, and maintains fish tanks. Tell us about your space or your tank.",
     media: "rimlessTank",
-    markHeroStock: true,
     cardSummary: "Aquarium setup at homes and workspaces, and tank maintenance.",
     highlightsTitle: "What we do",
     highlights: [
@@ -431,7 +423,6 @@ export const detailPages: DetailPage[] = [
       title: "Support after you buy.",
       body: "Details for each setup or maintenance visit are agreed with you directly.",
       media: "homePlanted",
-      markStock: true,
       quote: {
         text: "The shop also guides us throughout our sale and even after our purchase on the maintenance",
         reviewer: "Helohelo",
@@ -459,7 +450,6 @@ export const detailPages: DetailPage[] = [
     titleLines: ["Pet", "grooming."],
     intro: "Grooming to keep your pet clean and comfortable. Tell us what kind of pet you have and a preferred time, and we'll confirm the details with you.",
     media: "grooming",
-    markHeroStock: true,
     cardSummary: "Grooming to keep your pet clean and comfortable.",
     highlightsTitle: "How to book",
     highlights: [
@@ -486,7 +476,6 @@ export const detailPages: DetailPage[] = [
     titleLines: ["Pet", "bathing."],
     intro: "A proper bath so your pet goes home fresh and clean. Tell us what kind of pet you have and a preferred time, and we'll confirm the details with you.",
     media: "bathing",
-    markHeroStock: true,
     cardSummary: "A proper bath so your pet goes home fresh and clean.",
     highlightsTitle: "How to book",
     highlights: [

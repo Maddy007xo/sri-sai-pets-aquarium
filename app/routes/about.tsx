@@ -84,7 +84,6 @@ export default function About() {
               aspect="aspect-[3/2]"
               className="mt-12"
               reveal
-              markStock
             />
 
             <figure className="mt-14 border-t border-line pt-8">
@@ -127,7 +126,7 @@ export default function About() {
             {about.pillars.items.map((p, i) => (
               <Reveal as="li" key={p.path} delay={i * 0.08} className={PILLAR_LAYOUT[i].cell}>
                 <Link to={p.path} className="group block">
-                  <Media id={p.media} sizes="(min-width: 768px) 33vw, 100vw" aspect={PILLAR_LAYOUT[i].aspect} zoomOnHover markStock alt="" />
+                  <Media id={p.media} sizes="(min-width: 768px) 33vw, 100vw" aspect={PILLAR_LAYOUT[i].aspect} zoomOnHover alt="" />
                   <span className="eyebrow mt-5 flex items-center gap-2 text-fg-muted">
                     <span aria-hidden="true" className={cn("size-1.5 rounded-full", DOT[p.world])} />
                     0{i + 1}

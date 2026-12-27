@@ -33,7 +33,7 @@ export function PhotoGrid({ number }: { number: string }) {
         <ul className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4" aria-label="Our photos">
           {PHOTOS.map((id, i) => (
             <li key={id}>
-              <button type="button" onClick={() => setIndex(i)} aria-haspopup="dialog" className="group flex aspect-video w-full cursor-pointer justify-center overflow-hidden bg-abyss">
+              <button type="button" onClick={() => setIndex(i)} aria-haspopup="dialog" className="group flex aspect-video w-full cursor-pointer justify-center overflow-hidden bg-scrim">
                 <span className="sr-only">View larger: </span>
                 <Media id={id} sizes={isUpright(id) ? "(min-width: 1440px) 140px, (min-width: 640px) 11vw, 32vw" : "(min-width: 1440px) 440px, (min-width: 640px) 32vw, 100vw"} className={cn("h-full", isUpright(id) ? "aspect-[9/16]" : "w-full")} zoomOnHover />
               </button>
@@ -84,7 +84,7 @@ function Lightbox({ index, onIndex, onClose }: { index: number; onIndex: (i: num
         touchX.current = null;
         if (Math.abs(moved) > 50) go(moved < 0 ? 1 : -1);
       }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-abyss text-canvas"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-scrim text-canvas"
     >
       <div className="flex h-full flex-col gap-3 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:p-6">
         <div className="flex items-center justify-between">

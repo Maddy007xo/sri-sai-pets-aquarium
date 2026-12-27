@@ -15,12 +15,6 @@ interface MediaProps {
   priority?: boolean;
   /** Load immediately without raising fetch priority (secondary first-screen images). */
   eager?: boolean;
-  /**
-   * Show a visible "Illustrative image" label while the photo is temporary
-   * stock. Use wherever the image sits next to a claim about Sri Sai (services,
-   * sessions, projects) so stock is never read as Sri Sai's own work.
-   */
-  markStock?: boolean;
   /** Clip-path reveal when scrolled into view. */
   reveal?: boolean;
   /** Zoom slightly when an ancestor with `group` is hovered. */
@@ -40,7 +34,7 @@ const SHOW_FLAGS = import.meta.env.VITE_SHOW_ASSET_FLAGS === "true";
  * – Renders an art-directed "IMAGE REQUIRED" frame when a photo is missing.
  * – Tags temporary stock with data-asset-status for audits.
  */
-export function Media({ id, sizes, aspect, priority, eager, markStock, reveal, zoomOnHover, className, imgClassName, alt }: MediaProps) {
+export function Media({ id, sizes, aspect, priority, eager, reveal, zoomOnHover, className, imgClassName, alt }: MediaProps) {
   const asset = getMedia(id);
   const { ui } = useContent();
   // Callers may position the frame themselves (e.g. `absolute inset-0` backgrounds).
@@ -95,13 +89,6 @@ export function Media({ id, sizes, aspect, priority, eager, markStock, reveal, z
     </picture>
   );
 
-  const publicMark =
-    markStock && asset.status === "stock" ? (
-      <span className="pointer-events-none absolute right-2 bottom-2 z-10 bg-abyss/75 px-2 py-1 text-[0.6875rem] tracking-[0.02em] text-canvas/90">
-        {ui.illustrative}
-      </span>
-    ) : null;
-
   const flag =
     SHOW_FLAGS && asset.status === "stock" ? (
       <span className="pointer-events-none absolute left-2 top-2 z-10 bg-abyss/80 px-2 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-sand">
@@ -131,7 +118,6 @@ export function Media({ id, sizes, aspect, priority, eager, markStock, reveal, z
           {image}
         </m.div>
         {flag}
-        {publicMark}
       </m.div>
     );
   }
@@ -140,7 +126,6 @@ export function Media({ id, sizes, aspect, priority, eager, markStock, reveal, z
     <div className={cn(frame, "bg-ocean")} {...common}>
       {image}
       {flag}
-      {publicMark}
     </div>
   );
 }

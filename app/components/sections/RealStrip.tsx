@@ -44,7 +44,7 @@ export function RealStrip({ number, intro, theme = "light" }: { number?: string;
                 />
                 <span
                   className={cn(
-                    "absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-gradient-to-t from-abyss/85 to-transparent p-3 pt-12 text-canvas sm:p-4",
+                    "overlay-card [--reach:67%] absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-gradient-to-t from-scrim/85 to-transparent p-3 pt-12 text-canvas sm:p-4",
                     lead ? "items-center" : "flex-col items-start sm:flex-row sm:items-center sm:gap-2",
                   )}
                 >

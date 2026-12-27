@@ -60,7 +60,7 @@ export function Navbar({ tone = "solid" }: { tone?: NavTone }) {
         )}
       >
         {overHero ? (
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-abyss/55 to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-scrim/55 to-transparent" />
         ) : null}
         <div
           className={cn(

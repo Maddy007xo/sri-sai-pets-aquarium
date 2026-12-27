@@ -13,8 +13,6 @@ interface PageHeroProps {
   titleLines: readonly string[];
   intro?: string;
   media?: MediaId;
-  /** Label the photo as illustrative while it is stock. */
-  markStock?: boolean;
   world?: World;
   breadcrumbs: Crumb[];
   /** Optional CTA row. */
@@ -31,7 +29,7 @@ interface PageHeroProps {
  * hero (photograph + scrim + serif headline), shorter so content starts sooner.
  * Routes using it set `handle.navTone = "overlay"`.
  */
-export function PageHero({ eyebrow, titleLines, intro, media, markStock, world, breadcrumbs, children, labelInTitle: labelOption }: PageHeroProps) {
+export function PageHero({ eyebrow, titleLines, intro, media, world, breadcrumbs, children, labelInTitle: labelOption }: PageHeroProps) {
   // By default the label opens the H1 — unless the title lines already start
   // with it ("Pet grooming." under "Pet Grooming"), which would only repeat it.
   const labelInTitle = labelOption ?? !titleLines.join(" ").toLowerCase().startsWith(eyebrow.split(" ")[0].toLowerCase());
@@ -41,12 +39,12 @@ export function PageHero({ eyebrow, titleLines, intro, media, markStock, world, 
         <div className="absolute inset-0 -z-20">
           <div className="animate-drift h-full w-full">
             {/* Below 1024px the photo sits under a strong scrim, so ~0.8× density is visually lossless (Phase 7). */}
-            <Media id={media} sizes="(min-width: 1024px) 100vw, 75vw" priority className="h-full w-full" alt="" markStock={markStock} />
+            <Media id={media} sizes="(min-width: 1024px) 100vw, 75vw" priority className="h-full w-full" alt="" />
           </div>
         </div>
       ) : null}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-abyss via-abyss/65 to-abyss/35" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-abyss/60 to-transparent" />
+      <div aria-hidden="true" className="overlay-hero absolute inset-0 -z-10 bg-gradient-to-t from-scrim via-scrim/65 to-scrim/35" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-scrim/60 to-transparent" />
 
       <div className="container-site flex flex-1 flex-col justify-end pt-32 pb-12 md:pb-16">
         <Breadcrumbs items={breadcrumbs} />

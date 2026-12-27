@@ -105,8 +105,6 @@ test("Pet Spa shows only confirmed services, with WhatsApp booking", async ({ pa
   // Spa wording stays generic until the owner confirms which animals are groomed/bathed.
   const spaText = await spa.innerText();
   expect(spaText).not.toMatch(/\b(dogs?|cats?|rabbits?|birds?|puppy|puppies|kittens?|breeds?)\b/i);
-  // Stock photos next to a service claim are labelled, never shown as Sri Sai sessions.
-  await expect(spa.getByText("Illustrative image").first()).toBeVisible();
   // No unconfirmed services are claimed anywhere on the page.
   const body = (await page.locator("main").innerText()).toLowerCase();
   for (const word of ["nail trim", "haircut", "ear clean", "teeth", "tick treatment", "pickup", "pick-up", "home grooming", "spa package"]) {

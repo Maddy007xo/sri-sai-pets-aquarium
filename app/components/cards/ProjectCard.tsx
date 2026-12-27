@@ -1,17 +1,12 @@
 import type { Project } from "~/content/types";
-import { getMedia } from "~/content/media";
-import { useContent } from "~/content";
 import { Media } from "~/components/ui/Media";
 import { Value } from "~/components/ui/Value";
 
 /**
  * Editorial case-study card: large image with project metadata set like a
- * magazine caption. While the image is temporary stock it is captioned as
- * illustrative, so it is never presented as a real Sri Sai project.
+ * magazine caption.
  */
 export function ProjectCard({ project, sizes }: { project: Project; sizes: string }) {
-  const { ui } = useContent();
-  const isStock = getMedia(project.media).status !== "real";
   const meta = [
     { label: "Type", value: project.type },
     { label: "Location", value: project.location },
@@ -20,14 +15,7 @@ export function ProjectCard({ project, sizes }: { project: Project; sizes: strin
 
   return (
     <article className="group">
-      <div className="relative">
-        <Media id={project.media} sizes={sizes} aspect="aspect-[16/10]" zoomOnHover />
-        {isStock ? (
-          <p className="absolute bottom-3 right-3 bg-abyss/75 px-2 py-1 text-[0.6875rem] tracking-[0.04em] text-canvas/85">
-            {ui.illustrative}
-          </p>
-        ) : null}
-      </div>
+      <Media id={project.media} sizes={sizes} aspect="aspect-[16/10]" zoomOnHover />
       <div className="mt-6 grid gap-6 2xl:grid-cols-[1fr_auto] 2xl:items-end">
         <div>
           <h3 className="font-display text-h3 text-fg">

@@ -19,7 +19,7 @@ This is an internal reference; it is not published on the site. The **values the
 | Field | Value | Source |
 |---|---|---|
 | Business name | **Sri Sai Pets & Aquarium** (Google lists "Sri Sai Pets And Aquarium"; the logo reads "SRI SAI PETS & AQUARIUM") | Google Business Profile, Instagram |
-| Location | Chettikulam, Annamalai R.F., Tamil Nadu 606601 | Google Business Profile |
+| Location | No. 22-G-/62, Polur Road, Opp. Tamilnadu Hotel, Tiruvannamalai 606601 | Shop name board, confirmed by the owner (27 Dec 2026). Google still lists Chettikulam, Annamalai R.F. |
 | Primary location (locality) | Tiruvannamalai | Google Business Profile category "Pet store in Tiruvannamalai" |
 | Phone | +91 93603 65551 | Owner, Google, Instagram |
 | Hours | Mon–Fri 10:00 am – 9:30 pm · Sat 10:00 am – 10:00 pm · Sun 10:00 am – 9:00 pm | Google Business Profile |
@@ -46,7 +46,7 @@ The site aims to be relevant for searches such as "pet shop in Tiruvannamalai", 
 
 ## Rules
 
-1. Describe the actual page. Mention Tiruvannamalai or Chettikulam only where it reads naturally, and never stuff keywords.
+1. Describe the actual page. Mention Tiruvannamalai or Polur Road only where it reads naturally, and never stuff keywords.
 2. Always use the full business name **Sri Sai Pets & Aquarium**. Never "Sri Sai Pet Shop", "Sri Sai Aquarium Store" and similar variants.
 3. Make no claims such as best, #1, top, leading, most trusted or highest-rated. Don't invent service areas, landmarks, branches, prices, FAQs or reviews.
 4. Put no rating or review markup in structured data. Reviews are shown as genuine, verbatim content only.

@@ -10,7 +10,6 @@ export const ui = {
   whatsappUs: "WhatsApp Us",
   enquire: "Enquire",
   explore: "Explore",
-  illustrative: "Illustrative image",
   toBeSupplied: "To be supplied",
   imageRequired: "Image required",
   comingSoon: "Photo coming soon",

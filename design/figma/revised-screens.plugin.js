@@ -99,7 +99,6 @@ if (!V["color/cream"]) { const v = figma.variables.createVariable("color/cream",
 if (!V["color/bronze"]) { const v = figma.variables.createVariable("color/bronze", prim, "COLOR"); v.setValueForMode(prim.modes[0].modeId, hex("#6E5B3E")); v.scopes = []; V["color/bronze"] = v; }
 const spa = al("HORIZONTAL", { name: "Desktop · 04 Pet Spa & Grooming (care)", paddingTop: 160, paddingBottom: 160, paddingLeft: 48, paddingRight: 48, itemSpacing: 96 }); spa.fills = [paint("color/cream")]; spa.resize(1440, 10); spa.primaryAxisSizingMode = "FIXED"; hug(spa); page.appendChild(spa); spa.y = 2600;
 const sImg = figma.createFrame(); sImg.name = "Feature image"; sImg.resize(620, 775); sImg.fills = []; spa.appendChild(sImg); sImg.appendChild(img("spaFeature", 620, 775));
-const chip = al("HORIZONTAL", { paddingLeft: 8, paddingRight: 8, paddingTop: 4, paddingBottom: 4 }); chip.fills = [paint("color/abyss", 0.75)]; sImg.appendChild(chip); chip.appendChild(await txt("Illustrative image", "Text/Body", "dark/fg", { size: 11 })); chip.x = 620 - chip.width - 12; chip.y = 775 - chip.height - 12;
 const sc2 = al("VERTICAL", { itemSpacing: 24 }); spa.appendChild(sc2); sc2.resize(560, 10); sc2.counterAxisSizingMode = "FIXED"; hug(sc2);
 sc2.appendChild(await txt("04  ———  Pet Spa & Grooming", "Text/Label", "color/bronze"));
 const st = al("VERTICAL"); sc2.appendChild(st); st.appendChild(await txt("Fresh, clean", "Heading/H1", "light/fg")); st.appendChild(await txt("and cared for.", "Display/Italic", "light/fg", { size: 96 }));

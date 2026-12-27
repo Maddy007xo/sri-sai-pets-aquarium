@@ -13,8 +13,7 @@ import { TextReveal } from "~/motion/TextReveal";
 /**
  * 04 — Pet Spa & Grooming. A primary pillar with its own soft "care" theme.
  * Only confirmed services (grooming, bathing). Booking is WhatsApp-first —
- * no online booking in V1. Stock photos are labelled as illustrative so they
- * are never read as Sri Sai sessions.
+ * no online booking in V1.
  */
 export function SpaSection({
   number,
@@ -31,7 +30,7 @@ export function SpaSection({
     <section data-theme="care" id="pet-spa" aria-labelledby="spa-title" className="section-y overflow-hidden">
       <div className="container-site grid-site gap-y-12">
         <div className="col-span-4 md:col-span-6 lg:col-span-6">
-          <Media id="spaFeature" sizes="(min-width: 1440px) 660px, (min-width: 768px) 48vw, 100vw" aspect="aspect-[4/5]" reveal markStock />
+          <Media id="spaFeature" sizes="(min-width: 1440px) 660px, (min-width: 768px) 48vw, 100vw" aspect="aspect-[4/5]" reveal />
         </div>
 
         <div className="col-span-4 flex flex-col md:col-span-6 lg:col-span-5 lg:col-start-8">
@@ -60,7 +59,7 @@ export function SpaSection({
             {spaServices.map((s) => (
               <li key={s.slug}>
                 <TileLink to={tiles === "pages" ? `/pet-spa/${s.slug}` : whatsappUrlFor(s.whatsapp)} external={tiles !== "pages"}>
-                  <Media id={s.media} sizes="(min-width: 1024px) 260px, 45vw" aspect="aspect-[4/3]" zoomOnHover markStock alt="" />
+                  <Media id={s.media} sizes="(min-width: 1024px) 260px, 45vw" aspect="aspect-[4/3]" zoomOnHover alt="" />
                   <span className="mt-3 block font-display text-xl leading-tight text-fg">{s.title}</span>
                   <span className="mt-1 block text-sm text-fg-muted">{s.summary}</span>
                   <span className="eyebrow mt-3 inline-flex min-h-9 items-center gap-2 text-fg">
